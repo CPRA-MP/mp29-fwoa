@@ -104,6 +104,7 @@ function MiniPortalToolbar({
   projectModelGroups,
   checkedModelGroups,
   onToggleModelGroup,
+  timeRange,
   ...dataProps
 }) {
   const [open, setOpen] = useState(false);
@@ -210,7 +211,7 @@ function MiniPortalToolbar({
         {title && <h2 className="text-lg m-0 p-0 shrink-0 me-3">{title}</h2>}
         {dimensionSelects}
         <div ref={timeSelectRef} className="flex-1 min-w-0 flex items-center">
-          <TimeSelect showSelectionMode={false} />
+          <TimeSelect showSelectionMode={false} range={timeRange} />
         </div>
         {mapOptions}
         {portalLink}
@@ -244,7 +245,7 @@ function MiniPortalToolbar({
             </Button>
           </div>
           {dimensionSelectsMobile}
-          <TimeSelect showSelectionMode={false} />
+          <TimeSelect showSelectionMode={false} range={timeRange} />
           {mapOptionsMobile}
           <Button
             asChild
@@ -263,7 +264,12 @@ function MiniPortalToolbar({
   );
 }
 
-function MiniPortalContent({ title, projectModelGroups, ...dataProps }) {
+function MiniPortalContent({
+  title,
+  projectModelGroups,
+  timeRange,
+  ...dataProps
+}) {
   const colorMode = useSiteTheme();
   const selectedGeographies = useAtomValue(selectedGeographiesAtom);
   const [checkedModelGroups, setCheckedModelGroups] = useState(
@@ -291,6 +297,7 @@ function MiniPortalContent({ title, projectModelGroups, ...dataProps }) {
           projectModelGroups={projectModelGroups}
           checkedModelGroups={checkedModelGroups}
           onToggleModelGroup={toggleModelGroup}
+          timeRange={timeRange}
           {...dataProps}
         />
         <div className="h-125 max-h-[40vh] relative">
@@ -324,6 +331,9 @@ function MiniPortalContent({ title, projectModelGroups, ...dataProps }) {
 export default function MiniPortal({
   title,
   projectModelGroups = defaultProjectModelGroups,
+  // Years the time slider offers (inclusive): MP29's run, unless overridden
+  // (e.g. MP23 placeholders). Kept out of dataProps, which become API params.
+  timeRange = [2029, 2079],
   ...dataProps
 }) {
   const analysis = useAtomValue(modeAtom);
@@ -339,6 +349,7 @@ export default function MiniPortal({
         <MiniPortalContent
           title={title}
           projectModelGroups={projectModelGroups}
+          timeRange={timeRange}
           {...dataProps}
         />
       </ScopeDataProvider>
