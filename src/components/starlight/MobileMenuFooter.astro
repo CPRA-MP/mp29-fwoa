@@ -1,14 +1,14 @@
 ---
 /** Starlight's sidebar-menu footer with the site nav in place of social icons. */
-import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
 import SiteNav from "./SiteNav.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 ---
 
 <div class="mobile-nav">
   <SiteNav variant="list" />
 </div>
 <div class="mobile-preferences sl-flex">
-  <ThemeSelect />
+  <ThemeToggle showLabel />
 </div>
 
 <style>

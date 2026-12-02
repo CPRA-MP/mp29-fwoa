@@ -1,0 +1,67 @@
+---
+/**
+ * TEMPORARY: draft-results notice across the top of every page, inside the
+ * fixed navbar. To remove it, delete this file and its line in Header.astro;
+ * nothing else refers to it.
+ *
+ * Everything Starlight offsets by the navbar (page content, sidebars, the
+ * story's --header-height...) follows --sl-nav-height, so the banner's
+ * height is added to that, and taken back out where the nav bar's own
+ * contents are sized from it.
+ */
+---
+
+<div class="draft-banner" role="note">
+  The Future Without Action results are currently in draft form. We expect to
+  publish final Future Without Action results in early 2027.
+</div>
+
+<script is:inline>
+  // The text wraps on narrow screens; publish its actual height.
+  (() => {
+    const banner = document.currentScript.previousElementSibling;
+    const root = document.documentElement;
+    const set = () =>
+      root.style.setProperty("--fwoa-banner-height", `${banner.offsetHeight}px`);
+    set();
+    new ResizeObserver(set).observe(banner);
+  })();
+</script>
+
+<style is:global>
+  :root {
+    --fwoa-nav-base-height: 3.5rem;
+    --sl-nav-height: calc(var(--fwoa-nav-base-height) + var(--fwoa-banner-height, 2.5rem));
+  }
+  @media (min-width: 50em) {
+    :root {
+      --fwoa-nav-base-height: 4rem;
+    }
+  }
+
+  .draft-banner {
+    position: absolute;
+    inset: 0 0 auto 0;
+    padding: 0.4rem var(--sl-nav-pad-x);
+    background-color: #b3261e;
+    color: #ffffff;
+    font-size: var(--sl-text-sm);
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  /* The nav bar itself sits below the banner, at its usual height. */
+  header.header {
+    padding-top: calc(var(--fwoa-banner-height, 2.5rem) + var(--sl-nav-pad-y));
+  }
+  .site-title img {
+    height: calc(var(--fwoa-nav-base-height) - 2 * var(--sl-nav-pad-y));
+  }
+  .sl-menu-button {
+    top: calc(
+      var(--fwoa-banner-height, 2.5rem) +
+        (var(--fwoa-nav-base-height) - var(--sl-menu-button-size)) / 2
+    );
+  }
+</style>

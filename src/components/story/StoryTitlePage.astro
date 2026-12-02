@@ -14,17 +14,26 @@ const { startFrame, endFrame } = Astro.props;
   startFrame={startFrame}
   endFrame={endFrame}
   class={[
-    "!bg-transparent !w-[90dvw] !max-w-6xl !p-0",
-    "grid grid-cols-1 gap-y-6 md:grid-cols-[1fr_minmax(14rem,22rem)] md:items-start",
-    "md:gap-x-10 lg:gap-x-14",
-    "[&_h1]:m-0 [&_h1]:mb-2 [&_h1]:font-extrabold [&_h1]:uppercase [&_h1]:leading-tight [&_h1]:text-teal-700",
-    "[&_h1]:text-4xl sm:[&_h1]:text-5xl md:[&_h1]:text-6xl lg:[&_h1]:text-7xl",
-    "[&_.subtitle]:block [&_.subtitle]:font-medium [&_.subtitle]:text-teal-700",
-    "[&_.subtitle]:text-lg sm:[&_.subtitle]:text-xl md:[&_.subtitle]:text-2xl lg:[&_.subtitle]:text-3xl",
-    "[&_.right]:text-slate-800",
+    "!w-[min(84dvw,80rem)] !max-w-none !p-0 text-(--fwoa-hero-text)",
+    "grid grid-cols-1 gap-y-6 md:grid-cols-[1fr_minmax(14rem,24rem)] md:items-center",
+    "md:gap-x-10 lg:gap-x-20",
+    "[&_h1]:m-0 [&_h1]:mb-4 [&_h1]:font-[Roboto] [&_h1]:font-bold [&_h1]:uppercase [&_h1]:leading-[1.1]",
+    "[&_h1]:text-(--fwoa-hero-text) [&_h1]:text-5xl sm:[&_h1]:text-6xl lg:[&_h1]:text-7xl xl:[&_h1]:text-8xl",
+    "[&_.subtitle]:block [&_.subtitle]:leading-tight",
+    "[&_.subtitle]:text-xl sm:[&_.subtitle]:text-2xl lg:[&_.subtitle]:text-3xl",
     "[&_.right_p]:mb-3 [&_.right_p:last-child]:mb-0 [&_.right_p]:leading-snug",
     "[&_.right_p]:text-sm sm:[&_.right_p]:text-base lg:[&_.right_p]:text-lg",
   ].join(" ")}
 >
   <slot />
+  {/* "Continue scrolling" cue under the intro copy; also a next button. */}
+  <button
+    type="button"
+    data-story-step="1"
+    aria-label="Next section"
+    title="Next section"
+    class="-mt-3 justify-self-start cursor-pointer border-0 bg-transparent p-0 text-3xl leading-none text-inherit md:col-start-2"
+  >
+    ↓
+  </button>
 </StoryPage>

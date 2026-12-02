@@ -1,0 +1,14 @@
+---
+/** Starlight's PageFrame with the site footer below it, spanning the full
+ * width rather than sitting in the content column. global.css makes the
+ * sidebars sticky so they stop above it. */
+import Default from "@astrojs/starlight/components/PageFrame.astro";
+import SiteFooter from "./SiteFooter.astro";
+---
+
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+</Default>
+<SiteFooter />

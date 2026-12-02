@@ -1,4 +1,4 @@
-import { scrollInfo } from "motion";
+import { animate, scrollInfo } from "motion";
 import { RESTING_BOTTOM_OFFSET_PX } from "./constants";
 
 /** How quickly the video's playhead catches up to the scroll position, in
@@ -8,6 +8,10 @@ const SCRUB_TAU_S = 0.12;
 
 /** Don't issue a seek for a change smaller than this (seconds). */
 const MIN_SEEK_S = 0.005;
+
+/** How long the ▲/▼ buttons take to scroll to the neighboring card. The same
+ * in both directions and every browser, unlike `behavior: "smooth"`. */
+const STEP_SCROLL_S = 1.1;
 
 type Label = { el: HTMLElement; start: number; end: number; pan: boolean };
 
@@ -40,15 +44,18 @@ function setUpStory(root: HTMLElement) {
     video.style.marginLeft = `${(window.innerWidth - video.offsetWidth) / 2}px`;
   };
 
-  // The `first` page's sticky wrapper is sized so the centered card starts
-  // scrolling away immediately (see StoryPage).
+  // The `first` page's sticky wrapper is sized so the card, centered in the
+  // window below the navbar, starts scrolling away immediately (see StoryPage).
   const firstPage = root.querySelector<HTMLElement>("[data-story-page][data-first]");
   const firstWrapper = firstPage?.querySelector<HTMLElement>("[data-first-wrapper]");
   const firstBox = firstPage?.querySelector<HTMLElement>("[data-sticky-box]");
   const sizeFirstPage = () => {
     if (!firstPage || !firstWrapper || !firstBox) return;
     const docTop = firstPage.getBoundingClientRect().top + window.scrollY;
-    firstWrapper.style.height = `${window.innerHeight / 2 - docTop + firstBox.offsetHeight}px`;
+    const headerHeight =
+      document.querySelector<HTMLElement>("header.header")?.offsetHeight ?? 0;
+    const center = (window.innerHeight + headerHeight) / 2;
+    firstWrapper.style.height = `${center - docTop + firstBox.offsetHeight}px`;
   };
 
   const layout = () => {
@@ -62,17 +69,15 @@ function setUpStory(root: HTMLElement) {
 
   // ---- Scrub ----------------------------------------------------------------
 
-  let progress = 0;
+  let targetTime = 0;
   let current = 0;
   let raf = 0;
   let last = 0;
 
-  const targetTime = () => progress * (video.duration || 0);
-
   function tick(now: number) {
     const dt = last ? (now - last) / 1000 : 1 / 60;
     last = now;
-    const target = targetTime();
+    const target = targetTime;
     current += (target - current) * (1 - Math.exp(-dt / SCRUB_TAU_S));
     if (Math.abs(target - current) < 0.001) current = target;
 
@@ -90,25 +95,21 @@ function setUpStory(root: HTMLElement) {
     }
   }
 
-  const kick = () => {
-    if (!raf && video.duration) raf = requestAnimationFrame(tick);
+  const update = () => {
+    if (!video.duration) return;
+    const anchors = frameAnchors(root, video.duration * fps);
+    targetTime = frameAt(window.scrollY, anchors) / fps;
+    if (!raf) raf = requestAnimationFrame(tick);
   };
 
-  // Progress is stored even before metadata arrives, so a #deep-link load
-  // whose metadata lands late still seeks to the right frame (the GSAP version
-  // needed ScrollTrigger.refresh() for this). trackContentSize re-measures when
-  // the page's height changes (StoryPage heights settling, MiniPortal loads...).
-  // scrollInfo rather than scroll(): same tracking, but its options type
-  // includes trackContentSize (scroll() passes it through untyped).
-  scrollInfo(
-    (info) => {
-      progress = info.y.progress;
-      kick();
-    },
-    { target: root, offset: ["start start", "end end"], trackContentSize: true },
-  );
-  if (video.readyState >= HTMLMediaElement.HAVE_METADATA) kick();
-  else video.addEventListener("loadedmetadata", kick, { once: true });
+  // Runs on scroll and whenever the page's height changes (StoryPage heights
+  // settling, images loading...). update() bails until the video's metadata
+  // arrives, then runs once more, so a #deep-link load still seeks to the
+  // right frame. scrollInfo rather than scroll(): its options type includes
+  // trackContentSize (scroll() passes it through untyped).
+  scrollInfo(update, { target: root, trackContentSize: true });
+  if (video.readyState >= HTMLMediaElement.HAVE_METADATA) update();
+  else video.addEventListener("loadedmetadata", update, { once: true });
 
   // iOS won't render a seeked frame until the video has been played once.
   document.documentElement.addEventListener(
@@ -118,6 +119,35 @@ function setUpStory(root: HTMLElement) {
     },
     { once: true },
   );
+
+  // ---- Previous / next buttons ----------------------------------------------
+
+  // Each card's ▲/▼ (and the title page's ↓) scrolls to its neighbor's last
+  // frame (see settledScrollTop).
+  let stepScroll: ReturnType<typeof animate> | undefined;
+  root.addEventListener("click", (e) => {
+    const button = (e.target as Element).closest<HTMLElement>("[data-story-step]");
+    const page = button?.closest<HTMLElement>("[data-story-page]");
+    if (!button || !page) return;
+    const stops = storyStops(root);
+    const next = stops[stops.indexOf(page) + Number(button.dataset.storyStep)];
+    if (!next) return;
+    const top = settledScrollTop(next);
+    stepScroll?.stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo({ top, behavior: "instant" });
+      return;
+    }
+    stepScroll = animate(window.scrollY, top, {
+      duration: STEP_SCROLL_S,
+      ease: "easeInOut",
+      onUpdate: (y) => window.scrollTo({ top: y, behavior: "instant" }),
+    });
+  });
+  // Let the reader take over mid-scroll.
+  for (const type of ["wheel", "touchstart", "keydown"]) {
+    window.addEventListener(type, () => stepScroll?.stop(), { passive: true });
+  }
 
   // ---- Drag to pan ------------------------------------------------------------
 
@@ -148,25 +178,83 @@ function setUpStory(root: HTMLElement) {
   });
 }
 
-/** Scroll a `#hash` target to where its story card pins, rather than wherever
- * the heading sits mid-transition (the browser's own fragment scroll). Content
- * outside a card is centered, or top-aligned if it's taller than the window. */
+/** The story's cards, then the call to action (data-story-stop). */
+const storyStops = (root: Element) => [
+  ...root.querySelectorAll<HTMLElement>("[data-story-page], [data-story-stop]"),
+];
+
+const docTop = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
+
+/** Where a card's page comes to rest (see StoryPage). */
+const restingScrollTop = (page: HTMLElement) =>
+  docTop(page) - (window.innerHeight - RESTING_BOTTOM_OFFSET_PX);
+
+/** The last moment a card sits at rest, just before it starts to scroll
+ * away: its sticky box reaches the end of its page's content box (the page's
+ * bottom padding is the hand-off to the next card). */
+function leavingScrollTop(page: HTMLElement) {
+  const card = page.querySelector<HTMLElement>("[data-sticky-card]");
+  const contentBottom =
+    docTop(page) + page.offsetHeight - parseFloat(getComputedStyle(page).paddingBottom);
+  const left =
+    contentBottom - (card?.offsetHeight ?? 0) - (window.innerHeight - RESTING_BOTTOM_OFFSET_PX);
+  return Math.max(restingScrollTop(page), left);
+}
+
+/** [scroll position, frame] pairs the playhead interpolates between. Each
+ * card shows its startFrame as it comes to rest and its last frame
+ * (endFrame - 1) as it starts to leave, so the step to the next card's
+ * startFrame plays during the hand-off between the two. */
+function frameAnchors(root: HTMLElement, totalFrames: number) {
+  const anchors: [number, number][] = [[Math.max(0, docTop(root)), 0]];
+  const pages = root.querySelectorAll<HTMLElement>("[data-story-page]:not([data-first])");
+  for (const page of pages) {
+    if (!page.dataset.startFrame || !page.dataset.endFrame) continue;
+    const start = Number(page.dataset.startFrame);
+    const end = Number(page.dataset.endFrame);
+    anchors.push([restingScrollTop(page), start], [leavingScrollTop(page), Math.max(start, end - 1)]);
+  }
+  anchors.push([docTop(root) + root.offsetHeight - window.innerHeight, totalFrames]);
+  return anchors;
+}
+
+/** Piecewise-linear frame at scroll position `y`. */
+function frameAt(y: number, anchors: [number, number][]) {
+  if (y <= anchors[0][0]) return anchors[0][1];
+  for (let i = 1; i < anchors.length; i++) {
+    const [y1, f1] = anchors[i];
+    if (y > y1) continue;
+    const [y0, f0] = anchors[i - 1];
+    return y1 > y0 ? f0 + ((f1 - f0) * (y - y0)) / (y1 - y0) : f1;
+  }
+  return anchors[anchors.length - 1][1];
+}
+
+/** Scroll position to show `stop` at: for a story card, the last moment it
+ * sits at rest, which is its section's last frame (see frameAnchors), with
+ * the previous card long gone. The story itself and its title card go to the
+ * top; anything else (the call to action) is centered, or top-aligned under
+ * the navbar if it's taller than the window. */
+function settledScrollTop(stop: HTMLElement) {
+  if (stop.matches("[data-video-story], [data-story-page][data-first]")) return 0;
+  if (stop.matches("[data-story-page]")) return leavingScrollTop(stop);
+  const rect = stop.getBoundingClientRect();
+  const headerHeight =
+    document.querySelector<HTMLElement>("header.header")?.offsetHeight ?? 0;
+  return rect.height > window.innerHeight
+    ? docTop(stop) - headerHeight
+    : docTop(stop) + rect.height / 2 - window.innerHeight / 2;
+}
+
+/** Scroll a `#hash` target to its section's last frame, rather than wherever
+ * the heading sits mid-transition (the browser's own fragment scroll). */
 function scrollToHashCard() {
   const id = decodeURIComponent(window.location.hash.slice(1));
   if (!id) return;
   const target = document.getElementById(id);
   if (!target || !target.closest("[data-video-story]")) return;
-  const card = target.closest<HTMLElement>("[data-story-page]");
-  const rect = (card ?? target).getBoundingClientRect();
-  const docTop = rect.top + window.scrollY;
-  const headerHeight =
-    document.querySelector<HTMLElement>("header.header")?.offsetHeight ?? 0;
-  const top = card
-    ? docTop - (window.innerHeight - RESTING_BOTTOM_OFFSET_PX)
-    : rect.height > window.innerHeight
-      ? docTop - headerHeight
-      : docTop + rect.height / 2 - window.innerHeight / 2;
-  window.scrollTo({ top, behavior: "instant" });
+  const stop = target.closest<HTMLElement>("[data-story-page], [data-story-stop]");
+  window.scrollTo({ top: settledScrollTop(stop ?? target), behavior: "instant" });
 }
 
 export function initVideoStories() {

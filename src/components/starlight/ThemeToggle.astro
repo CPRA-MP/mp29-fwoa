@@ -1,0 +1,123 @@
+---
+/**
+ * Replaces Starlight's ThemeSelect dropdown with the Docusaurus-style toggle:
+ * each click cycles auto → light → dark. Keeps Starlight's `starlight-theme`
+ * localStorage key, so its ThemeProvider still applies the theme before paint.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+interface Props {
+  /** Show the current mode's name next to the icon (the mobile menus). */
+  showLabel?: boolean;
+}
+
+const { showLabel = false } = Astro.props;
+---
+
+<fwoa-theme-toggle data-choice="auto">
+  <button type="button" class="theme-toggle">
+    <Icon name="laptop" class="when-auto" />
+    <Icon name="sun" class="when-light" />
+    <Icon name="moon" class="when-dark" />
+    {
+      showLabel && (
+        <span class="label">
+          <span class="when-auto">System mode</span>
+          <span class="when-light">Light mode</span>
+          <span class="when-dark">Dark mode</span>
+        </span>
+      )
+    }
+  </button>
+</fwoa-theme-toggle>
+
+{/* Inlined so the right icon shows before the module script runs. */}
+<script
+  is:inline
+  set:html={`(() => {
+    const theme = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    if (theme) document.querySelectorAll('fwoa-theme-toggle').forEach((t) => { t.dataset.choice = theme; });
+  })();`}
+/>
+
+<style>
+  @layer starlight.components {
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 0;
+      border-radius: 50%;
+      padding: 0.5rem;
+      background: transparent;
+      color: var(--sl-color-gray-2);
+      font: inherit;
+      font-size: var(--sl-text-xl);
+      cursor: pointer;
+    }
+    .theme-toggle:hover {
+      background-color: var(--sl-color-gray-6);
+      color: var(--sl-color-white);
+    }
+    .label {
+      font-size: var(--sl-text-base);
+    }
+    .theme-toggle:has(.label) {
+      border-radius: 0.5rem;
+      padding-inline: 0;
+    }
+    fwoa-theme-toggle:not([data-choice="auto"]) :global(.when-auto),
+    fwoa-theme-toggle:not([data-choice="light"]) :global(.when-light),
+    fwoa-theme-toggle:not([data-choice="dark"]) :global(.when-dark) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  type Theme = "auto" | "light" | "dark";
+
+  const storageKey = "starlight-theme";
+  const order: Theme[] = ["auto", "light", "dark"];
+  const names: Record<Theme, string> = { auto: "system", light: "light", dark: "dark" };
+
+  const parseTheme = (theme: unknown): Theme =>
+    theme === "light" || theme === "dark" ? theme : "auto";
+
+  const loadTheme = (): Theme =>
+    parseTheme(typeof localStorage !== "undefined" && localStorage.getItem(storageKey));
+
+  const preferredScheme = () =>
+    matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+
+  /** Update every toggle, the document theme and localStorage. */
+  function applyTheme(theme: Theme): void {
+    const label = `Switch between dark and light mode (currently ${names[theme]} mode)`;
+    document.querySelectorAll<HTMLElement>("fwoa-theme-toggle").forEach((toggle) => {
+      toggle.dataset.choice = theme;
+      const button = toggle.querySelector("button");
+      button?.setAttribute("aria-label", label);
+      button?.setAttribute("title", label);
+    });
+    document.documentElement.dataset.theme = theme === "auto" ? preferredScheme() : theme;
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(storageKey, theme === "auto" ? "" : theme);
+    }
+  }
+
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+    if (loadTheme() === "auto") applyTheme("auto");
+  });
+
+  class FwoaThemeToggle extends HTMLElement {
+    constructor() {
+      super();
+      applyTheme(loadTheme());
+      this.querySelector("button")?.addEventListener("click", () => {
+        const current = loadTheme();
+        applyTheme(order[(order.indexOf(current) + 1) % order.length]);
+      });
+    }
+  }
+  customElements.define("fwoa-theme-toggle", FwoaThemeToggle);
+</script>

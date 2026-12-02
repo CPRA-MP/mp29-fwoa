@@ -39,7 +39,13 @@ export default defineConfig({
     mermaid({ autoTheme: true }),
     starlight({
       title: "Exploring a Future Without Action",
-      logo: { src: "./public/img/logo.png", alt: "Coastal Protection and Restoration Authority of Louisiana" },
+      // Single-color seal from the mockups (LOGO-cpra-redraw-WHITE.pdf), in each
+      // theme's text color.
+      logo: {
+        light: "./src/assets/logo-light.svg",
+        dark: "./src/assets/logo-dark.svg",
+        alt: "Coastal Protection and Restoration Authority of Louisiana",
+      },
       favicon: "/img/favicon.png",
       editLink: { baseUrl: "https://github.com/CPRA-MP/mp29-fwoa/edit/main/" },
       customCss: ["./src/styles/global.css"],
@@ -51,7 +57,7 @@ export default defineConfig({
       components: {
         Header: "./src/components/starlight/Header.astro",
         MobileMenuFooter: "./src/components/starlight/MobileMenuFooter.astro",
-        Footer: "./src/components/starlight/Footer.astro",
+        PageFrame: "./src/components/starlight/PageFrame.astro",
       },
     }),
     react(),

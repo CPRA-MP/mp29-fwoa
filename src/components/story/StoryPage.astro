@@ -29,12 +29,20 @@ const height =
     ? `calc(${span} / var(--frames-per-page-height, ${DEFAULT_FRAMES_PER_PAGE_HEIGHT}) * var(--page-height))`
     : `calc(${UNFRAMED_PAGE_HEIGHTS} * var(--page-height))`;
 
-const cardClass = `bg-white text-black w-[60dvw] sm:w-[40dvw] max-w-150 ml-[5dvw] p-3 md:p-4 lg:p-6 cursor-auto text-sm md:text-base lg:text-lg [&_h2]:uppercase [&_h2]:font-bold [&_h2]:text-lg md:[&_h2]:text-xl lg:[&_h2]:text-2xl [&_h2]:mb-2 [&_p]:leading-5 [&_p]:mb-3 [&_*:last-child]:mb-0 ${className}`;
+// Left edge lines up with the navbar logo (--sl-nav-pad-x).
+const cardClass = `${first ? "" : "fwoa-surface"} relative w-[min(88dvw,32rem)] ml-(--sl-nav-pad-x) p-5 pe-10 md:p-7 md:pe-12 cursor-auto text-base [&_h2]:uppercase [&_h2]:font-bold [&_h2]:text-lg [&_h2]:leading-snug [&_h2]:text-(--fwoa-text) [&_h2]:mb-3 [&_p]:leading-snug [&_p]:mb-3 [&_*:last-child]:mb-0 ${className}`;
+const stepClass =
+  "group relative cursor-pointer border-0 bg-transparent px-1.5 text-sm leading-none text-(--fwoa-text)";
+// Revealed on hover/focus, to the left of the arrow.
+const stepLabelClass =
+  "pointer-events-none absolute right-full top-1/2 -translate-y-1/2 me-1 whitespace-nowrap rounded px-2 py-1 text-xs bg-(--fwoa-text) text-(--fwoa-bg) opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100";
 ---
 
 <div
   data-story-page
   data-first={first ? "" : undefined}
+  data-start-frame={startFrame}
+  data-end-frame={endFrame}
   style={`height: ${height}`}
   class:list={[
     "relative z-100 pb-[calc(0.5*var(--page-height))]",
@@ -44,7 +52,7 @@ const cardClass = `bg-white text-black w-[60dvw] sm:w-[40dvw] max-w-150 ml-[5dvw
   {
     first ? (
       <div data-first-wrapper>
-        <div data-sticky-box class="sticky top-[50%] translate-y-[-50%]">
+        <div data-sticky-box class="sticky top-[calc(50%+var(--header-height)/2)] translate-y-[-50%]">
           <div class={cardClass}>
             <slot />
           </div>
@@ -52,11 +60,25 @@ const cardClass = `bg-white text-black w-[60dvw] sm:w-[40dvw] max-w-150 ml-[5dvw
       </div>
     ) : (
       <div
+        data-sticky-card
         class="sticky translate-y-[-100%]"
         style={`top: calc(100% - ${RESTING_BOTTOM_OFFSET_PX}px)`}
       >
         <div class={cardClass}>
-          <slot />
+          {/* Wrapped so the buttons aren't the card's :last-child. */}
+          <div>
+            <slot />
+          </div>
+          <div class="absolute right-3 bottom-3 flex flex-col">
+            <button type="button" data-story-step="-1" class={stepClass}>
+              <span aria-hidden="true" class="opacity-80 group-hover:opacity-100">▲</span>
+              <span class={stepLabelClass}>Previous section</span>
+            </button>
+            <button type="button" data-story-step="1" class={stepClass}>
+              <span aria-hidden="true" class="opacity-80 group-hover:opacity-100">▼</span>
+              <span class={stepLabelClass}>Next section</span>
+            </button>
+          </div>
         </div>
       </div>
     )

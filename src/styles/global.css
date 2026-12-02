@@ -12,79 +12,272 @@
 
 @source "../../node_modules/@cpra/mp-ui/dist/cpra-mp-ui.js";
 
+@import "@fontsource/carlito/400.css";
+@import "@fontsource/carlito/400-italic.css";
+@import "@fontsource/carlito/700.css";
+@import "@fontsource/carlito/700-italic.css";
+@import "@fontsource/roboto/700.css";
+
+/* Site theme, from scratch/fwoa_site_mockups (swatch values win over the
+   images). These are unlayered so they beat starlight-tailwind, which sets the
+   same --sl-* tokens inside @layer utilities. --fwoa-* are the mockup's own
+   tokens; the Starlight and mp-ui tokens below are derived from them. */
+:root {
+  --fwoa-text: #dfedec;
+  --fwoa-bg: #1a3331;
+  /* Navbar, story cards, footer: 90% opacity + frosted glass. */
+  --fwoa-surface: rgb(26 51 49 / 0.9);
+  --fwoa-surface-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+  /* Mockup's #7faba9 darkened to 4.8:1 on white (WCAG AA). */
+  --fwoa-year: #4a7a77;
+  /* The hero sits on a light video frame, so it stays dark in dark mode. */
+  --fwoa-hero-text: #1a3331;
+
+  --sl-font: "Carlito";
+
+  --sl-color-white: #f1f8f7;
+  --sl-color-gray-1: #e8f2f1;
+  --sl-color-gray-2: var(--fwoa-text);
+  --sl-color-gray-3: #9dbdbb;
+  --sl-color-gray-4: #5f817e;
+  --sl-color-gray-5: #34534f;
+  --sl-color-gray-6: #233f3d;
+  --sl-color-black: var(--fwoa-bg);
+  --sl-color-accent-low: #1f4a47;
+  --sl-color-accent: #4f8f8b;
+  --sl-color-accent-high: #9cc6c3;
+  --sl-color-bg-nav: var(--fwoa-surface);
+  --sl-color-bg-sidebar: var(--sl-color-bg);
+  /* Starlight's dark default is --sl-color-black, which is the page
+     background here, so the sidebar's border disappeared. */
+  --sl-color-hairline-shade: var(--sl-color-gray-6);
+}
+
+:root[data-theme="light"] {
+  --fwoa-text: #014f4c;
+  --fwoa-bg: #ffffff;
+  --fwoa-surface: rgb(237 247 247 / 0.9);
+  --fwoa-surface-shadow: 0 4px 16px rgb(1 79 76 / 0.18);
+  --fwoa-hero-text: #014f4c;
+
+  --sl-color-white: var(--fwoa-text);
+  --sl-color-gray-1: var(--fwoa-text);
+  --sl-color-gray-2: var(--fwoa-text);
+  --sl-color-gray-3: #3d6f6c;
+  --sl-color-gray-4: #7faba9;
+  --sl-color-gray-5: #c5dcdb;
+  --sl-color-gray-6: #e2efee;
+  --sl-color-gray-7: #edf7f7;
+  --sl-color-black: var(--fwoa-bg);
+  --sl-color-accent-low: #d3e8e6;
+  --sl-color-accent: var(--fwoa-text);
+  --sl-color-accent-high: #01403d;
+}
+
+/* Frosted navbar with a drop shadow instead of a hairline. */
+header.header {
+  border-bottom: 0;
+  box-shadow: var(--fwoa-surface-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.site-title {
+  font-size: var(--sl-text-base);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--sl-color-white);
+}
+/* Logo only while the nav bar needs the room. */
+@media (min-width: 50rem) and (max-width: 72rem) {
+  .site-title span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Page layout. The mockups' wider page margin everywhere (the navbar logo,
+   story cards and footer line up on it), a wider content column so the
+   MiniPortal toolbar fits, and sticky rather than fixed sidebars so they
+   stop above the full-width footer (see PageFrame). */
+:root {
+  --sl-content-width: 60rem;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.page {
+  flex: 1;
+  min-height: 0;
+}
+@media (min-width: 50rem) {
+  :root {
+    --sl-nav-pad-x: max(1.5rem, 4vw);
+    /* Starlight sizes both sidebars with --sl-sidebar-width; the left one
+       gets its own width here so the "On this page" column can be narrower. */
+    --fwoa-nav-sidebar-width: calc(14.5rem + var(--sl-nav-pad-x));
+    --sl-sidebar-width: 14rem;
+  }
+  [data-has-sidebar] .page {
+    display: grid;
+    grid-template-columns: var(--fwoa-nav-sidebar-width) minmax(0, 1fr);
+  }
+  html:root[data-has-sidebar] {
+    /* Still read by the mobile "On this page" bar. html:root to beat
+       Starlight's scoped [data-astro-cid-…][data-has-sidebar] rule. */
+    --sl-content-inline-start: var(--fwoa-nav-sidebar-width);
+  }
+  [data-has-sidebar] .main-frame {
+    padding-inline-start: 0;
+  }
+  .sidebar-pane {
+    position: sticky;
+    top: var(--sl-nav-height);
+    bottom: auto;
+    width: auto;
+    height: calc(100vh - var(--sl-nav-height));
+  }
+  /* Sidebar links line up with the navbar logo. */
+  .sidebar-content {
+    padding-inline-start: var(--sl-nav-pad-x);
+  }
+}
+@media (min-width: 72rem) {
+  .right-sidebar {
+    position: sticky;
+    top: var(--sl-nav-height);
+    padding-top: 0;
+    height: calc(100vh - var(--sl-nav-height));
+  }
+}
+
+/* No rule between the page title and the content. */
+.content-panel + .content-panel {
+  border-top: 0;
+}
+
+/* Notes in the site's teal rather than Starlight's blue. */
+.starlight-aside--note {
+  --sl-color-asides-text-accent: var(--sl-color-accent-high);
+  --sl-color-asides-border: var(--sl-color-accent);
+  background-color: var(--sl-color-accent-low);
+}
+
+/* MiniPortal (mp-ui) expects Tailwind's preflight, which this site leaves
+   out: without it, buttons and links don't take the component's text color. */
+@layer base {
+  .mini-portal {
+    color: var(--foreground);
+  }
+  .mini-portal :is(a, button, input, select, textarea) {
+    color: inherit;
+  }
+  /* Popovers render at the end of <body>, outside .mini-portal. Their
+     headings ("Edit year") match the dropdown labels instead of the
+     browser's default h2. */
+  [data-slot="popover-content"] :is(h1, h2, h3, h4) {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+  }
+}
+/* mp-ui's chart panel is bg-sidebar; in light mode, the full portal's
+   #fafafa rather than the site's light teal. */
+:root[data-theme="light"] .mini-portal {
+  --sidebar: #fafafa;
+}
+
+@layer components {
+  /* The mockups' card style: story cards and the map legend. */
+  .fwoa-surface {
+    background-color: var(--fwoa-surface);
+    color: var(--fwoa-text);
+    border-radius: 1rem;
+    box-shadow: var(--fwoa-surface-shadow);
+    /* A light frost, so the video still shows through as in the mockups;
+       a 12px blur averaged it to a flat tint. */
+    backdrop-filter: blur(4px);
+  }
+}
+
 :root {
   --header-height: var(--sl-nav-height);
   --page-height: calc(100dvh - var(--header-height));
 
   /* @cpra/mp-ui */
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #ffffff;
+  --foreground: #014f4c;
+  --card: #ffffff;
+  --card-foreground: #014f4c;
+  --popover: #ffffff;
+  --popover-foreground: #014f4c;
+  --primary: #014f4c;
+  --primary-foreground: #ffffff;
+  --secondary: #edf7f7;
+  --secondary-foreground: #014f4c;
+  --muted: #edf7f7;
+  --muted-foreground: #3d6f6c;
+  --accent: #edf7f7;
+  --accent-foreground: #014f4c;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #c5dcdb;
+  --input: #c5dcdb;
+  --ring: #7faba9;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #edf7f7;
+  --sidebar-foreground: #014f4c;
+  --sidebar-primary: #014f4c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2efee;
+  --sidebar-accent-foreground: #014f4c;
+  --sidebar-border: #c5dcdb;
+  --sidebar-ring: #7faba9;
 }
 
 [data-theme="dark"] {
-
   /* @cpra/mp-ui */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #1a3331;
+  --foreground: #dfedec;
+  --card: #233f3d;
+  --card-foreground: #dfedec;
+  --popover: #233f3d;
+  --popover-foreground: #dfedec;
+  --primary: #dfedec;
+  --primary-foreground: #1a3331;
+  --secondary: #34534f;
+  --secondary-foreground: #dfedec;
+  --muted: #34534f;
+  --muted-foreground: #9dbdbb;
+  --accent: #34534f;
+  --accent-foreground: #dfedec;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
+  --border: rgb(223 237 236 / 12%);
+  --input: rgb(223 237 236 / 18%);
+  --ring: #7faba9;
+  --chart-1: #dfedec;
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: #233f3d;
+  --sidebar-foreground: #dfedec;
+  --sidebar-primary: #7faba9;
+  --sidebar-primary-foreground: #1a3331;
+  --sidebar-accent: #34534f;
+  --sidebar-accent-foreground: #dfedec;
+  --sidebar-border: rgb(223 237 236 / 12%);
+  --sidebar-ring: #7faba9;
 }
 
 @theme inline {
@@ -143,6 +336,8 @@ figcaption {
   padding: 10px;
 }
 .cpra-map-legend h2 {
+  /* Not Starlight's heading color: the legend panel stays white in dark mode. */
+  color: inherit;
   font-size: 12px;
   font-weight: bold;
 }

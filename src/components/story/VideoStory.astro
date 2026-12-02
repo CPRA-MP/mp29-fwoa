@@ -16,17 +16,18 @@ const { src, fps = 10, framesPerPageHeight, id } = Astro.props;
   id={id}
   data-video-story
   data-fps={fps}
-  class="video-story not-content w-dvw cursor-grab select-none"
+  class="video-story not-content -mt-(--header-height) w-dvw cursor-grab select-none"
   style={framesPerPageHeight != null ? `--frames-per-page-height: ${framesPerPageHeight}` : undefined}
 >
-  <div class="bg-white w-dvw overflow-hidden sticky top-(--header-height) z-1">
+  {/* Full window height, under the frosted navbar (see the mockups). */}
+  <div class="bg-white w-dvw overflow-hidden sticky top-0 z-1">
     <video
       src={src}
       playsinline
       webkit-playsinline="true"
       preload="auto"
       muted
-      class="h-(--page-height) max-w-none"></video>
+      class="h-dvh max-w-none"></video>
   </div>
   <slot />
 </div>

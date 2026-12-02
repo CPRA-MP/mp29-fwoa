@@ -33,22 +33,27 @@ const pathname = Astro.url.pathname;
       list-style: none;
     }
     a {
-      color: var(--sl-color-text-accent);
-      font-weight: 500;
+      color: var(--sl-color-gray-2);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
       text-decoration: none;
       text-underline-offset: 0.35em;
       text-decoration-thickness: 2px;
     }
     a:hover {
       color: var(--sl-color-white);
+      text-decoration-line: underline;
+      text-decoration-color: var(--sl-color-gray-4);
     }
     a[aria-current] {
       color: var(--sl-color-white);
       text-decoration-line: underline;
+      text-decoration-color: currentColor;
     }
 
     .bar ul {
-      gap: 1rem;
+      gap: 1.5rem;
       align-items: center;
     }
     .bar a {

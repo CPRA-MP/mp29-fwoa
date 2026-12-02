@@ -7,4 +7,8 @@ import MiniPortalIsland from "./MiniPortalIsland";
 type Props = ComponentProps<typeof MiniPortalIsland>;
 ---
 
-<MiniPortalIsland client:only="react" {...Astro.props} />
+{/* not-content: keeps Starlight's Markdown styles (sibling margins, heading
+    and list styles) out of the component. mini-portal: see global.css. */}
+<div class="not-content mini-portal">
+  <MiniPortalIsland client:only="react" {...Astro.props} />
+</div>

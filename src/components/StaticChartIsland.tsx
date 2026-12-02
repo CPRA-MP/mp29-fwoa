@@ -13,10 +13,12 @@ import { useSiteTheme } from "@/lib/useSiteTheme";
  * documented.
  *
  * Mark colors come from --chart-1 (the shadcn/mp-ui chart color token, themed for
- * light/dark in custom.css) rather than mp-ui's own chart config, which is an
+ * light/dark in global.css) rather than mp-ui's own chart config, which is an
  * unthemed Vega-Lite default (not part of mp-ui's public API) rather than this
  * site's actual palette. Don't set area/line/point color in a spec passed here -
- * StaticChart owns that so charts stay visually consistent site-wide.
+ * StaticChart owns that so charts stay visually consistent site-wide. Text,
+ * axes and gridlines use the surrounding text color, so a chart matches both
+ * docs pages and story cards in either theme.
  */
 export default function StaticChart({ spec, height = 260, className }) {
   const colorMode = useSiteTheme();
@@ -24,7 +26,10 @@ export default function StaticChart({ spec, height = 260, className }) {
 
   useEffect(() => {
     const el = elRef.current;
-    const accentColor = getComputedStyle(el).getPropertyValue("--chart-1").trim();
+    const style = getComputedStyle(el);
+    const accentColor = style.getPropertyValue("--chart-1").trim();
+    const textColor = style.color;
+    const font = style.fontFamily;
 
     const sizedSpec = {
       ...spec,
@@ -32,7 +37,20 @@ export default function StaticChart({ spec, height = 260, className }) {
       height: "container",
       config: {
         ...spec.config,
+        // Sit on the card's surface instead of a white box.
+        background: "transparent",
         view: { stroke: null },
+        font,
+        axis: {
+          labelColor: textColor,
+          titleColor: textColor,
+          domainColor: textColor,
+          tickColor: textColor,
+          gridColor: textColor,
+          gridOpacity: 0.15,
+        },
+        title: { color: textColor, subtitleColor: textColor },
+        legend: { labelColor: textColor, titleColor: textColor },
         area: { fill: accentColor },
         line: { stroke: accentColor },
         point: { fill: accentColor, filled: true },

@@ -3,17 +3,15 @@
  * taller than the viewport, so it can't use StoryPage's sticky box). */
 ---
 
-<div class="relative z-100 min-h-dvh flex items-center py-12">
+<div data-story-stop class="relative z-100 min-h-dvh flex items-center py-12">
   <div
     class={[
     "text-white w-[92dvw] max-w-6xl mx-auto",
     "grid grid-cols-1 gap-y-10 md:grid-cols-[1.7fr_1fr] md:gap-x-12",
 
     // .right stretches to the height of the taller column (the default grid
-    // stretch, now that items-start isn't forcing both columns to their own
-    // natural height) so its border-left divider runs the full height of
-    // whichever side is taller, and its CTA button can anchor to the shared
-    // bottom edge instead of trailing right under its (shorter) paragraph.
+    // stretch) so its border-left divider runs the full height of whichever
+    // side is taller.
     "[&_.right]:md:border-l [&_.right]:md:border-white/30 [&_.right]:md:pl-12",
     "[&_.right]:flex [&_.right]:flex-col",
 
@@ -30,12 +28,8 @@
 
     // Dive Deeper: heading spans the full row, then the paragraph and its
     // button sit side by side (button right-aligned next to the copy) on
-    // desktop, matching the mockup — stacked normally on narrow screens
-    // items-end (not center): the button should share the paragraph's
-    // bottom edge, which is also .left's bottom edge that the .right
-    // button's mt-auto anchors to — centering would end the button above
-    // that shared edge whenever the paragraph wraps to more lines than the
-    // button is tall, breaking the two-button alignment below.
+    // desktop, matching the mockup — stacked normally on narrow screens.
+    // items-end (not center): the button shares the paragraph's bottom edge.
     "[&_.dive-deeper]:md:grid [&_.dive-deeper]:md:grid-cols-[1fr_auto] [&_.dive-deeper]:md:items-end [&_.dive-deeper]:md:gap-x-8",
     "[&_.dive-deeper_h2]:md:col-span-2",
 
@@ -63,19 +57,19 @@
     "[&_.category_li]:before:top-[3px] [&_.category_li]:before:w-3 [&_.category_li]:before:h-3",
     "[&_.category_li]:before:rounded-[2px] [&_.category_li]:before:bg-white",
 
-    // white pill button on each card
+    // white pill button on each card. inline-block: Markdown wraps it in a
+    // <p>, and a plain inline link that wraps splits into two half-rounded
+    // fragments; this way a long label wraps inside one pill.
+    "[&_.browse-all]:inline-block [&_.browse-all]:text-center [&_.browse-all]:leading-snug",
     "[&_.browse-all]:self-end [&_.browse-all]:mt-auto [&_.browse-all]:no-underline",
     "[&_.browse-all]:bg-white [&_.browse-all]:hover:bg-white/90 [&_.browse-all]:text-teal-700",
     "[&_.browse-all]:font-semibold [&_.browse-all]:rounded-full",
     "[&_.browse-all]:px-4 [&_.browse-all]:py-1.5 [&_.browse-all]:text-xs sm:[&_.browse-all]:text-sm",
 
-    // orange CTA buttons. The .right one gets mt-auto so it anchors to the
-    // bottom of .right's stretched box, lining up with the .left button
-    // (which sits at .left's natural bottom, since .left is the taller column)
+    // orange CTA buttons. Markdown wraps each in a <p>, so they're inline-
+    // blocks in a paragraph rather than flex items (mt-auto would be 0).
     "[&_.cta-button]:inline-block [&_.cta-button]:no-underline [&_.cta-button]:mt-5",
-    // .right is a flex column, where align-self defaults to stretch — without
-    // self-start the button would stretch to the column's full width
-    "[&_.right_.cta-button]:self-start [&_.right_.cta-button]:mt-auto",
+    "[&_.right_.cta-button]:mt-6",
     "[&_.dive-deeper_.cta-button]:md:mt-0",
     "[&_.cta-button]:bg-orange-400 [&_.cta-button]:hover:bg-orange-300 [&_.cta-button]:text-white",
     "[&_.cta-button]:font-semibold [&_.cta-button]:rounded-full",

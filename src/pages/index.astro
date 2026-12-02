@@ -29,6 +29,8 @@ const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_conf
   frontmatter={{
     title: "Exploring a Future Without Action",
     description: "Louisiana's coast in a Future Without Action",
+    // Starlight would render "<title> | <site title>", repeating the name.
+    head: [{ tag: "title", content: "Exploring a Future Without Action" }],
     template: "splash",
     tableOfContents: false,
     editUrl: false,
@@ -87,19 +89,20 @@ const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_conf
     <StoryLabel startFrame={73} endFrame={83}>2060s</StoryLabel>
     <StoryLabel startFrame={83} endFrame={93}>2070s</StoryLabel>
 
+    {/* Light frosted card in both modes: the legend SVG's text is dark. */}
     <StoryLabel
       startFrame={43}
       endFrame={93}
-      class="!top-[calc(var(--header-height)+20px)] !bottom-auto !bg-white/90 !p-2 [&_img]:block [&_img]:w-[340px] [&_img]:max-w-[40dvw]"
+      class="!top-[calc(var(--header-height)+20px)] !bottom-auto p-3 rounded-2xl bg-[rgb(237_247_247/0.9)] shadow-(--fwoa-surface-shadow) backdrop-blur-md [&_img]:block [&_img]:w-[340px] [&_img]:max-w-[40dvw]"
     >
       <img src={legendSrc} alt="Land change and confidence legend" />
     </StoryLabel>
 
-    <StoryPage startFrame={48} endFrame={55}><Y2030 /></StoryPage>
-    <StoryPage startFrame={55} endFrame={65}><Y2040 /></StoryPage>
-    <StoryPage startFrame={65} endFrame={75}><Y2050 /></StoryPage>
-    <StoryPage startFrame={75} endFrame={85}><Y2060 /></StoryPage>
-    <StoryPage startFrame={85} endFrame={98}><Y2070 /></StoryPage>
+    <StoryPage startFrame={48} endFrame={53}><Y2030 /></StoryPage>
+    <StoryPage startFrame={53} endFrame={63}><Y2040 /></StoryPage>
+    <StoryPage startFrame={63} endFrame={73}><Y2050 /></StoryPage>
+    <StoryPage startFrame={73} endFrame={83}><Y2060 /></StoryPage>
+    <StoryPage startFrame={83} endFrame={98}><Y2070 /></StoryPage>
 
     <StoryPage startFrame={98} endFrame={101}>
       <KeyTakeawayChangeBuildsOverTime />
@@ -133,7 +136,9 @@ const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_conf
   html:has(.video-story) {
     overflow-x: hidden;
   }
-  html:has(.video-story) footer {
-    padding-inline: var(--sl-nav-pad-x);
+  /* Starlight's own footer (edit link, prev/next) is empty here and only
+     adds a gap above the site footer. */
+  main:has(.video-story) .sl-container > footer {
+    display: none;
   }
 </style>

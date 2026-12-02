@@ -1,51 +1,48 @@
 ---
 /**
- * Starlight's Header with the site nav between search and the theme select.
- * Below 50rem Starlight moves the right-hand group into the sidebar's mobile
+ * Starlight's Header with the site nav, then search, then the theme toggle.
+ * Below 50rem Starlight moves the nav and toggle into the sidebar's mobile
  * menu (see MobileMenuFooter); pages without a sidebar, like the home page,
  * get their own menu button here instead.
  */
 import { Icon } from "@astrojs/starlight/components";
 import Search from "@astrojs/starlight/components/Search.astro";
+import DraftBanner from "./DraftBanner.astro";
 import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
-import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
 import SiteNav from "./SiteNav.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
+<DraftBanner />
 <div class="header">
   <div class="title-wrapper sl-flex"><SiteTitle /></div>
-  <div class="sl-flex print:hidden"><Search /></div>
-  <div class="sl-hidden md:sl-flex print:hidden right-group">
-    <SiteNav variant="bar" />
-    <ThemeSelect />
-  </div>
-  {
-    !hasSidebar && (
-      <>
-        <button
-          popovertarget="site-nav-menu"
-          class="site-menu-button sl-flex md:sl-hidden print:hidden"
-        >
-          <Icon name="bars" class="open-menu" />
-          <Icon name="close" class="close-menu" />
-          <span class="sr-only">{Astro.locals.t("menuButton.accessibleLabel")}</span>
-        </button>
-        <div id="site-nav-menu" popover class="site-menu md:sl-hidden">
-          <SiteNav variant="list" />
-          <div class="site-menu-footer">
-            <ThemeSelect />
+  <div class="right-group sl-flex print:hidden">
+    <div class="sl-hidden md:sl-flex"><SiteNav variant="bar" /></div>
+    <div class="search sl-flex"><Search /></div>
+    <div class="sl-hidden md:sl-flex"><ThemeToggle /></div>
+    {
+      !hasSidebar && (
+        <>
+          <button popovertarget="site-nav-menu" class="site-menu-button sl-flex md:sl-hidden">
+            <Icon name="bars" class="open-menu" />
+            <Icon name="close" class="close-menu" />
+            <span class="sr-only">{Astro.locals.t("menuButton.accessibleLabel")}</span>
+          </button>
+          <div id="site-nav-menu" popover class="site-menu md:sl-hidden">
+            <SiteNav variant="list" />
+            <div class="site-menu-footer">
+              <ThemeToggle showLabel />
+            </div>
           </div>
-        </div>
-      </>
-    )
-  }
+        </>
+      )
+    }
+  </div>
 </div>
 
 <style>
-  /* Layout copied from Starlight's Header.astro (the grid lines the search box
-     up with the content column), plus the nav and menu styles. */
   @layer starlight.core {
     .header {
       display: flex;
@@ -63,18 +60,20 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     }
 
     .right-group {
+      flex-shrink: 0;
       gap: 1rem;
       align-items: center;
     }
-    .right-group :global(.site-nav)::after {
-      content: "";
-      height: 2rem;
-      border-inline-end: 1px solid var(--sl-color-gray-5);
+
+    /* Starlight's search button is a full-width box from 50rem; keep it
+       compact, and icon-only until there's room for it and the title. */
+    .search {
+      width: 12rem;
     }
-    .right-group :global(.site-nav) {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
+    @media (max-width: 80rem) {
+      .search {
+        width: auto;
+      }
     }
 
     /* Matches Starlight's sidebar menu button (MobileMenuToggle). */
@@ -108,9 +107,10 @@ const { hasSidebar } = Astro.locals.starlightRoute;
       max-width: none;
       margin: 0;
       border: 0;
-      border-bottom: 1px solid var(--sl-color-hairline-shade);
       padding: 0.5rem var(--sl-nav-pad-x) 1rem;
       background-color: var(--sl-color-bg-nav);
+      box-shadow: var(--fwoa-surface-shadow);
+      backdrop-filter: blur(12px);
       color: inherit;
     }
     .site-menu-footer {
@@ -119,33 +119,19 @@ const { hasSidebar } = Astro.locals.starlightRoute;
       padding-top: 0.75rem;
       border-top: 1px solid var(--sl-color-gray-6);
     }
+  }
 
-    @media (min-width: 50rem) {
-      :global(:root[data-has-sidebar]) {
-        --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
-      }
-      :global(:root:not([data-has-toc])) {
-        --__toc-width: 0rem;
-      }
-      .header {
-        --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
-        --__main-column-fr: calc(
-          (
-              100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
-                (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
-                var(--sl-content-width)
-            ) / 2
-        );
-        display: grid;
-        grid-template-columns:
-          minmax(
-            calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
-            auto
-          )
-          1fr
-          auto;
-        align-content: center;
-      }
+  /* Unlayered so it beats Starlight's sl-hidden/md:sl-block utilities on the
+     button's text and shortcut hint. */
+  @media (max-width: 80rem) {
+    .search :global(button[data-open-modal]) {
+      border: 0;
+      padding: 0.5rem;
+      background: transparent;
+      font-size: var(--sl-text-xl);
+    }
+    .search :global(button[data-open-modal] > :not(svg)) {
+      display: none;
     }
   }
 </style>
