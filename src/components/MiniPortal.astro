@@ -1,0 +1,10 @@
+---
+// MDX keeps a client:only component's import in the server bundle, which would
+// run browser-only code at build time; the Astro compiler strips it here.
+import type { ComponentProps } from "react";
+import MiniPortalIsland from "./MiniPortalIsland";
+
+type Props = ComponentProps<typeof MiniPortalIsland>;
+---
+
+<MiniPortalIsland client:only="react" {...Astro.props} />

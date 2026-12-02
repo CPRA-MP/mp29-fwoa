@@ -1,12 +1,11 @@
 {
-  // This file is not used in compilation. It is here just for a nice editor experience.
-  "extends": "@docusaurus/tsconfig",
+  "extends": "astro/tsconfigs/base",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "scratch"],
   "compilerOptions": {
-    "baseUrl": ".",
     "jsx": "react-jsx",
-    "paths": {
-      "@/*": ["./src/*"],
-    },
-  },
-  "exclude": [".docusaurus", "build"],
+    "jsxImportSource": "react",
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] }
+  }
 }

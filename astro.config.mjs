@@ -1,0 +1,66 @@
+// @ts-check
+import { readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "astro/config";
+import starlight from "@astrojs/starlight";
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+import { satteri } from "@astrojs/markdown-satteri";
+import mermaid from "astro-mermaid";
+import { mdLinks } from "./plugins/md-links.mjs";
+
+const base = "/mp29-fwoa";
+const docsDir = fileURLToPath(new URL("./src/content/docs", import.meta.url));
+
+// The Docusaurus site served the docs under /plan/; send those URLs to the
+// same pages at the top level.
+const planRedirects = Object.fromEntries(
+  readdirSync(docsDir, { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.mdx?$/.test(file))
+    .map((file) => file.split(path.sep).join("/").replace(/\.mdx?$/, "").replace(/(^|\/)index$/, ""))
+    .map((slug) => [`/plan/${slug}/`, `${base}/${slug}/`]),
+);
+
+export default defineConfig({
+  site: "https://cpra-mp.github.io",
+  base,
+  trailingSlash: "always",
+  redirects: planRedirects,
+  markdown: {
+    processor: satteri({
+      // `## Heading {#id}` custom heading IDs (Docusaurus used `{/* #id */}`).
+      features: { headingAttributes: true },
+      mdastPlugins: [mdLinks({ docsDir, base })],
+    }),
+  },
+  integrations: [
+    // Must come before Starlight so its remark/Sätteri transform runs first.
+    mermaid({ autoTheme: true }),
+    starlight({
+      title: "Exploring a Future Without Action",
+      logo: { src: "./public/img/logo.png", alt: "Coastal Protection and Restoration Authority of Louisiana" },
+      favicon: "/img/favicon.png",
+      editLink: { baseUrl: "https://github.com/CPRA-MP/mp29-fwoa/edit/main/" },
+      customCss: ["./src/styles/global.css"],
+      sidebar: [
+        { label: "Model Results", items: [{ autogenerate: { directory: "results" } }] },
+        { label: "Modeling Approach", items: [{ autogenerate: { directory: "modeling-approach" } }] },
+        { label: "Technical Details", items: [{ autogenerate: { directory: "technical-details" } }] },
+      ],
+      components: {
+        Header: "./src/components/starlight/Header.astro",
+        MobileMenuFooter: "./src/components/starlight/MobileMenuFooter.astro",
+        Footer: "./src/components/starlight/Footer.astro",
+      },
+    }),
+    react(),
+  ],
+  vite: {
+    plugins: [tailwindcss()],
+    resolve: {
+      alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+      dedupe: ["react", "react-dom", "jotai", "jotai-effect", "jotai-scope"],
+    },
+  },
+});

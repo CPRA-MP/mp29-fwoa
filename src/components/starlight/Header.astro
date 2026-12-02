@@ -1,0 +1,151 @@
+---
+/**
+ * Starlight's Header with the site nav between search and the theme select.
+ * Below 50rem Starlight moves the right-hand group into the sidebar's mobile
+ * menu (see MobileMenuFooter); pages without a sidebar, like the home page,
+ * get their own menu button here instead.
+ */
+import { Icon } from "@astrojs/starlight/components";
+import Search from "@astrojs/starlight/components/Search.astro";
+import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import SiteNav from "./SiteNav.astro";
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex"><SiteTitle /></div>
+  <div class="sl-flex print:hidden"><Search /></div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <SiteNav variant="bar" />
+    <ThemeSelect />
+  </div>
+  {
+    !hasSidebar && (
+      <>
+        <button
+          popovertarget="site-nav-menu"
+          class="site-menu-button sl-flex md:sl-hidden print:hidden"
+        >
+          <Icon name="bars" class="open-menu" />
+          <Icon name="close" class="close-menu" />
+          <span class="sr-only">{Astro.locals.t("menuButton.accessibleLabel")}</span>
+        </button>
+        <div id="site-nav-menu" popover class="site-menu md:sl-hidden">
+          <SiteNav variant="list" />
+          <div class="site-menu-footer">
+            <ThemeSelect />
+          </div>
+        </div>
+      </>
+    )
+  }
+</div>
+
+<style>
+  /* Layout copied from Starlight's Header.astro (the grid lines the search box
+     up with the content column), plus the nav and menu styles. */
+  @layer starlight.core {
+    .header {
+      display: flex;
+      gap: var(--sl-nav-gap);
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .title-wrapper {
+      overflow: clip;
+      padding: 0.25rem;
+      margin: -0.25rem;
+      min-width: 0;
+    }
+
+    .right-group {
+      gap: 1rem;
+      align-items: center;
+    }
+    .right-group :global(.site-nav)::after {
+      content: "";
+      height: 2rem;
+      border-inline-end: 1px solid var(--sl-color-gray-5);
+    }
+    .right-group :global(.site-nav) {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Matches Starlight's sidebar menu button (MobileMenuToggle). */
+    .site-menu-button {
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+      width: var(--sl-menu-button-size);
+      height: var(--sl-menu-button-size);
+      padding: 0.5rem;
+      background-color: var(--sl-color-white);
+      color: var(--sl-color-black);
+      box-shadow: var(--sl-shadow-md);
+      cursor: pointer;
+    }
+    .site-menu-button:has(~ :popover-open) {
+      background-color: var(--sl-color-gray-2);
+      box-shadow: none;
+    }
+    .site-menu-button:has(~ :popover-open) .open-menu,
+    .site-menu-button:not(:has(~ :popover-open)) .close-menu {
+      display: none;
+    }
+
+    .site-menu {
+      position: fixed;
+      inset: var(--sl-nav-height) 0 auto 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-bottom: 1px solid var(--sl-color-hairline-shade);
+      padding: 0.5rem var(--sl-nav-pad-x) 1rem;
+      background-color: var(--sl-color-bg-nav);
+      color: inherit;
+    }
+    .site-menu-footer {
+      display: flex;
+      margin-top: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--sl-color-gray-6);
+    }
+
+    @media (min-width: 50rem) {
+      :global(:root[data-has-sidebar]) {
+        --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+      }
+      :global(:root:not([data-has-toc])) {
+        --__toc-width: 0rem;
+      }
+      .header {
+        --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+        --__main-column-fr: calc(
+          (
+              100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+                (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+                var(--sl-content-width)
+            ) / 2
+        );
+        display: grid;
+        grid-template-columns:
+          minmax(
+            calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+            auto
+          )
+          1fr
+          auto;
+        align-content: center;
+      }
+    }
+  }
+</style>

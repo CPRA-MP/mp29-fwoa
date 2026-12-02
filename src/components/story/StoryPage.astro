@@ -1,0 +1,64 @@
+---
+/**
+ * One card of the scroll story. Port of the Docusaurus StoryPage.tsx: the same
+ * frame-proportional height and sticky math, now pure CSS. The `first` page's
+ * wrapper height is measured by video-story.ts (it was a useMeasure hook).
+ */
+import {
+  DEFAULT_FRAMES_PER_PAGE_HEIGHT,
+  RESTING_BOTTOM_OFFSET_PX,
+  UNFRAMED_PAGE_HEIGHTS,
+} from "./constants";
+
+interface Props {
+  /** The page already visible on load, centered over the video's first frame. */
+  first?: boolean;
+  /** Frame at which this page's card reaches its resting position. */
+  startFrame?: number;
+  /** The next page's startFrame. */
+  endFrame?: number;
+  /** Extra classes for the card. */
+  class?: string;
+}
+
+const { first = false, startFrame, endFrame, class: className = "" } = Astro.props;
+
+const span = startFrame != null && endFrame != null ? endFrame - startFrame : null;
+const height =
+  span != null
+    ? `calc(${span} / var(--frames-per-page-height, ${DEFAULT_FRAMES_PER_PAGE_HEIGHT}) * var(--page-height))`
+    : `calc(${UNFRAMED_PAGE_HEIGHTS} * var(--page-height))`;
+
+const cardClass = `bg-white text-black w-[60dvw] sm:w-[40dvw] max-w-150 ml-[5dvw] p-3 md:p-4 lg:p-6 cursor-auto text-sm md:text-base lg:text-lg [&_h2]:uppercase [&_h2]:font-bold [&_h2]:text-lg md:[&_h2]:text-xl lg:[&_h2]:text-2xl [&_h2]:mb-2 [&_p]:leading-5 [&_p]:mb-3 [&_*:last-child]:mb-0 ${className}`;
+---
+
+<div
+  data-story-page
+  data-first={first ? "" : undefined}
+  style={`height: ${height}`}
+  class:list={[
+    "relative z-100 pb-[calc(0.5*var(--page-height))]",
+    first && "mt-[calc(var(--page-height)*-1)]",
+  ]}
+>
+  {
+    first ? (
+      <div data-first-wrapper>
+        <div data-sticky-box class="sticky top-[50%] translate-y-[-50%]">
+          <div class={cardClass}>
+            <slot />
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div
+        class="sticky translate-y-[-100%]"
+        style={`top: calc(100% - ${RESTING_BOTTOM_OFFSET_PX}px)`}
+      >
+        <div class={cardClass}>
+          <slot />
+        </div>
+      </div>
+    )
+  }
+</div>

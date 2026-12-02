@@ -2,8 +2,9 @@
 
 ## Taking screenshots / visually verifying UI changes
 
-This is a Docusaurus site. To verify a frontend change visually (not just `tsc --noEmit`),
-drive a headless Chromium against the dev server with Playwright.
+This is an Astro Starlight site (Node >= 22.22, see `.nvmrc`). Type-check with
+`npm run check` (`astro check`); to verify a frontend change visually, drive a headless
+Chromium against the dev or preview server with Playwright.
 
 **Only `@playwright/cli@latest` is installed globally in this image** — there is no separate
 top-level `playwright` package. `@playwright/cli` vendors its own `playwright`/`playwright-core`
@@ -43,10 +44,19 @@ ldd "$BIN" 2>&1 | grep "not found"
 
 ### Start the dev server
 
+Use **port 3000**: the tiles API only sends CORS headers for `http://localhost:3000`, so on
+any other port the MiniPortal maps fail to load. `npm run dev` already passes `--port 3000`.
+
 ```bash
-npm run start -- --port 3005 --no-open > /tmp/docusaurus-dev.log 2>&1 &
-timeout 30 bash -c 'until curl -sf http://localhost:3005/mp29-fwoa/ >/dev/null; do sleep 1; done'
+npm run dev > /tmp/astro-dev.log 2>&1 &
+timeout 30 bash -c 'until curl -sf http://localhost:3000/mp29-fwoa/ >/dev/null; do sleep 1; done'
 ```
+
+To check the production build instead (Pagefind search only works there):
+`npm run build && npm run preview`. Astro runs `astro preview` (and `astro dev` when not
+attached to a terminal) as a background daemon — stop it with `npx astro preview stop`
+(`status`, `logs` also exist). If port 3000 is busy, Astro silently picks the next free port,
+so check the startup output; a stale server from an earlier session is the usual cause.
 
 ### Interactive checks (preferred): `playwright-cli`
 
@@ -60,7 +70,7 @@ It keeps a persistent browser session across commands, so multi-step flows (navi
 click, screenshot, read console) are one command each instead of one throwaway script:
 
 ```bash
-playwright-cli open http://localhost:3005/mp29-fwoa/
+playwright-cli open http://localhost:3000/mp29-fwoa/
 playwright-cli eval "() => window.scrollBy(0, 900)"
 playwright-cli screenshot
 playwright-cli console       # check for errors
@@ -96,9 +106,9 @@ const { chromium } = require("playwright");
   page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
   page.on("pageerror", (err) => errors.push(String(err)));
 
-  // Use waitUntil: "load", NOT "networkidle" — Docusaurus's dev server keeps a
-  // websocket open for HMR, so networkidle never resolves and times out.
-  await page.goto("http://localhost:3005/mp29-fwoa/", { waitUntil: "load" });
+  // Use waitUntil: "load", NOT "networkidle" — the dev server keeps a websocket
+  // open for HMR, and the map islands keep fetching tiles.
+  await page.goto("http://localhost:3000/mp29-fwoa/", { waitUntil: "load" });
   await page.waitForTimeout(1200);
   await page.screenshot({ path: "/tmp/pw-check/initial-load.png" });
 

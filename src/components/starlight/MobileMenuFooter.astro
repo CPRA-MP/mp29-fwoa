@@ -1,0 +1,25 @@
+---
+/** Starlight's sidebar-menu footer with the site nav in place of social icons. */
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import SiteNav from "./SiteNav.astro";
+---
+
+<div class="mobile-nav">
+  <SiteNav variant="list" />
+</div>
+<div class="mobile-preferences sl-flex">
+  <ThemeSelect />
+</div>
+
+<style>
+  @layer starlight.core {
+    .mobile-nav {
+      border-top: 1px solid var(--sl-color-gray-6);
+      padding: 0.5rem 0;
+    }
+    .mobile-preferences {
+      border-top: 1px solid var(--sl-color-gray-6);
+      padding: 0.75rem 0;
+    }
+  }
+</style>

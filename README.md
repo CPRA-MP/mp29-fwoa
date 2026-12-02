@@ -1,9 +1,27 @@
 # mp29-fwoa
 Repo to build out code to test web-first production of MP datasets - set up to use MP23 data housed in the MPD.
 
+## Development
+
+The site is built with [Astro Starlight](https://starlight.astro.build/). It
+needs Node.js 22.22 or newer (`nvm use` picks up `.nvmrc`).
+
+```bash
+npm ci
+npm run dev       # dev server at http://localhost:3000/mp29-fwoa/
+npm run check     # type check (astro check)
+npm run build     # static site in dist/, including the Pagefind search index
+npm run preview   # serve dist/ at http://localhost:3000/mp29-fwoa/
+```
+
+Use port 3000: the tiles API behind the embedded maps only allows that origin
+locally. Documentation pages live in `src/content/docs/`; the home page story
+is `src/pages/index.astro` with its sections in `src/story/`.
+
 ## Preparing videos for scroll-scrubbing (`VideoStory`)
 
-`VideoStory` scrubs a `<video>` by setting `currentTime` from scroll position.
+`VideoStory` (`src/components/story/VideoStory.astro`, driven by
+`video-story.ts`) scrubs a `<video>` by setting `currentTime` from scroll position.
 Seeking is only smooth when the target frame is a keyframe, so source videos
 should be re-encoded so that **every frame is a keyframe** (all-intra). This
 trades a larger file for jank-free seeking to any scroll position.

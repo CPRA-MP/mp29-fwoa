@@ -1,0 +1,37 @@
+---
+/** Scroll-scrubbed video behind a stack of StoryPages. Behaviour lives in
+ * video-story.ts; this is markup only. */
+interface Props {
+  src: string;
+  /** Frame rate of the source video (converts label frames to time). */
+  fps?: number;
+  /** Video frames per page-height of scroll: the story's pacing dial. */
+  framesPerPageHeight?: number;
+  id?: string;
+}
+const { src, fps = 10, framesPerPageHeight, id } = Astro.props;
+---
+
+<div
+  id={id}
+  data-video-story
+  data-fps={fps}
+  class="video-story not-content w-dvw cursor-grab select-none"
+  style={framesPerPageHeight != null ? `--frames-per-page-height: ${framesPerPageHeight}` : undefined}
+>
+  <div class="bg-white w-dvw overflow-hidden sticky top-(--header-height) z-1">
+    <video
+      src={src}
+      playsinline
+      webkit-playsinline="true"
+      preload="auto"
+      muted
+      class="h-(--page-height) max-w-none"></video>
+  </div>
+  <slot />
+</div>
+
+<script>
+  import { initVideoStories } from "./video-story";
+  initVideoStories();
+</script>

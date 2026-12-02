@@ -1,0 +1,68 @@
+---
+import { currentState, navLinks, withBase } from "@/nav";
+
+interface Props {
+  /** `bar` for the desktop header, `list` for the mobile menus. */
+  variant: "bar" | "list";
+}
+
+const { variant } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<nav aria-label="Main" class:list={["site-nav", variant]}>
+  <ul>
+    {
+      navLinks.map(({ label, path }) => (
+        <li>
+          <a href={withBase(path)} aria-current={currentState(path, pathname)}>
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  @layer starlight.components {
+    ul {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    a {
+      color: var(--sl-color-text-accent);
+      font-weight: 500;
+      text-decoration: none;
+      text-underline-offset: 0.35em;
+      text-decoration-thickness: 2px;
+    }
+    a:hover {
+      color: var(--sl-color-white);
+    }
+    a[aria-current] {
+      color: var(--sl-color-white);
+      text-decoration-line: underline;
+    }
+
+    .bar ul {
+      gap: 1rem;
+      align-items: center;
+    }
+    .bar a {
+      font-size: var(--sl-text-sm);
+      white-space: nowrap;
+    }
+
+    .list ul {
+      flex-direction: column;
+    }
+    .list a {
+      display: block;
+      padding: 0.5rem 0;
+      font-size: var(--sl-text-lg);
+    }
+  }
+</style>

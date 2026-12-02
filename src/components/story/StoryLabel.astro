@@ -1,0 +1,24 @@
+---
+/** Overlay shown while the video is between startFrame and endFrame; toggled by
+ * video-story.ts from data attributes instead of a React context. */
+interface Props {
+  startFrame: number;
+  endFrame: number;
+  /** Shift horizontally with the video when the user drags to pan it. */
+  pan?: boolean;
+  class?: string;
+  style?: string;
+}
+const { startFrame, endFrame, pan = false, class: className = "", style = "" } = Astro.props;
+---
+
+<div
+  data-story-label
+  data-start-frame={startFrame}
+  data-end-frame={endFrame}
+  data-pan={pan ? "" : undefined}
+  class={`fixed z-150 bottom-[20px] right-[5dvw] bg-black text-white font-bold p-3 [&_p]:m-0 ${className}`}
+  style={`display: none; ${style}`}
+>
+  <slot />
+</div>

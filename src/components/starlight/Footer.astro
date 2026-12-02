@@ -1,0 +1,71 @@
+---
+/** Starlight's footer (edit link, prev/next) plus the site links and copyright
+ * that the Docusaurus footer had. Also rendered on the home page. */
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { navLinks, withBase } from "@/nav";
+
+const year = new Date().getFullYear();
+---
+
+<Default />
+<div class="site-footer not-content">
+  <div class="columns">
+    <div>
+      <h2>Exploring a Future Without Action</h2>
+      <ul>
+        {navLinks.map(({ label, path }) => <li><a href={withBase(path)}>{label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Learn More</h2>
+      <ul>
+        <li><a href="https://coastal.la.gov">CPRA</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copyright">
+    Copyright © {year} Coastal Protection and Restoration Authority
+  </p>
+</div>
+
+<style>
+  @layer starlight.components {
+    .site-footer {
+      margin-top: 3rem;
+      padding-block: 2rem 1rem;
+      border-top: 1px solid var(--sl-color-hairline);
+      font-size: var(--sl-text-sm);
+    }
+    .columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 4rem;
+    }
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: var(--sl-text-sm);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li + li {
+      margin-top: 0.25rem;
+    }
+    a {
+      color: var(--sl-color-gray-2);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--sl-color-text-accent);
+    }
+    .copyright {
+      margin: 2rem 0 0;
+      text-align: center;
+      color: var(--sl-color-gray-3);
+    }
+  }
+</style>
