@@ -6,31 +6,43 @@ sidebar:
   label: Future Scenarios
 ---
 
-We use future scenarios to understand how complex systems could change over 50 years, which helps us select projects that will have lasting benefits. Because even with the best modeling tools, we cannot predict or forecast exactly what will happen, model results best support planning within the context of known uncertainties and limitations related to [model performance](./predictive-models.md#model-performance). MP29 uses multiple future scenarios to represent future conditions across multiple environmental variables and investigate uncertainty around sea level rise. Candidate Project Evaluation using a range of plausible outcomes allows for selection of projects with robust benefits to better prepare for and adapt to changing conditions.
+We use future scenarios to understand how external drivers of coastal conditions could change the coast over 50 years, which helps us select projects that will have lasting benefits. Because even with the best modeling tools, we cannot predict or forecast exactly what will happen, understanding the effects of known uncertainties is an important aspect of planning for the future. MP29 uses multiple future scenarios to represent future conditions across several environmental variables and account for uncertainty around sea level rise. Candidate Project Evaluation using a range of plausible outcomes allows for selection of projects that have benefits across a range of future conditions.
 
 ## MP29 Future Scenarios {#mp29-future-scenarios}
 
-Predictive Modeling for MP29 uses future scenarios to explore a range of plausible future conditions. To constrain and better understand outputs, all scenarios currently modeled for FWOA apply projections for changing environmental conditions derived from or aligned with the same set of assumptions related to future climate and emissions, specifically the Coupled Model Intercomparison Project Phase 6 (CMIP6) Shared Socioeconomic Pathway 2-4.5 (SSP2-4.5). This pathway generally assumes an extension of current trends and policies, providing a clear connection between current and future conditions, but it only represents one possible future in terms of climate policy and emissions. Other, also plausible, climate assumptions lead to different projections for environmental conditions that would result in lower or higher impacts to coastal Louisiana compared to projections derived from SSP2-4.5.
+Predictive Modeling for MP29 uses future scenarios to explore a range of plausible future conditions. To constrain and better understand outputs, all scenarios currently modeled for FWOA apply projections for changing environmental conditions derived from, or aligned with, the same set of assumptions related to future climate and emissions, specifically the Coupled Model Intercomparison Project Phase 6 (CMIP6) Shared Socioeconomic Pathway 2-4.5 (SSP2-4.5). This pathway generally assumes an extension of current emissions trends and policies, providing a clear connection between current and future conditions, but it only represents one plausible future in terms of climate policy and emissions. Other, also plausible, climate assumptions lead to different projections for environmental conditions that would result in different impacts to coastal Louisiana compared to projections derived from SSP2-4.5.
 
-Although the values that serve as model inputs may vary spatially and/or over time, many environmental conditions are consistently applied across future scenarios for MP29 (Table 1).
+:::note
 
-_Table 1. Environmental Input Assumptions for the MP29 Future Scenarios applied for FWOA._
+Projections based on different climate assumptions beyond those for SSP2-4.5 were not incorporated into the future scenarios modeled for FWOA so far but may be explored later in the modeling process for MP29.
 
-| Environmental Input | Modeled Values or Rates | How it is represented | Role in MP29 modeling | Source |
-| --- | --- | --- | --- | --- |
-| Precipitation | Variable over 50 years | Change over time, applied consistently across scenarios. | Influence hydrology, vegetation, and habitat suitability | SSP2-4.5 50th percentile projections |
-| Temperature | Variable over 50 years | Change over time, applied consistently across scenarios. | Influence hydrology, vegetation, and habitat suitability | SSP2-4.5 50th percentile projections, historic data and anomalies |
-| Evapotranspiration | Variable over 50 years | Change over time, applied consistently across scenarios. | Influence hydrology, vegetation, and habitat suitability | Temperature, Hargreaves-Samani |
-| Tributary Flows | Variable over 50 years | Change over time, applied consistently across scenarios. | Provide hydrologic forcings | Precipitation; rating curves; seasonal wetness |
-| River Flow (Mississippi and Atchafalaya) | Slight increase over 50 years | Change over time, applied consistently across scenarios. | Provide hydrologic forcings | ERDC projections (GFDL-ESM2G, CMIP5 RCP 4.5) |
-| Storm Intensity (central pressure) | 5% increase by 2080 | Change over time, applied consistently across scenarios. | Influences storm surge | Knutson et al., 2020 and 2021 |
-| Subsidence\* | Range from &lt;2 to &gt;18 mm/year | Spatially variable (interpolated); applied consistently across scenarios. | Directly impacts elevation | Benchmark-based observations |
-| Population | No change | Applied consistently across scenarios | Contributes to flood risk damages | U.S. Census Bureau, NSI 26 structure data |
-| Sea Level Rise | Increase of 0.16 to 0.81 m by 2080 | Changes over time; varies by scenario | Directly impacts water level | SSP2-4.5 5th to 95th percentile projections (downscaled) |
+:::
 
-\* Shallow Soil Factor (SSF), which is calculated by ecoregion from CRMS observations of surface elevation change and spatially variable at -6 to &gt;2 mm/year, and accretion, which is dynamically calculated by ICM-Morph to account for accumulation of organic matter and mineral sediment, contribute to vertical land motion along with Subsidence.
+Although the values that serve as model inputs may vary spatially and/or over time during 50 year simulations, most environmental and built environment conditions are consistently applied across future scenarios for MP29 (Table 2). **Sea level rise** is the one environmental input that varies across scenarios.
 
-Sea level rise is the one environmental input that varies across scenarios. For FWOA simulations, five sea level rise rates were modeled, all derived from downscaled SSP2-4.5 projections averaged across six Gulf gauges with vertical land motion excluded. Modeled rates represent the 5th, 17th, 50th, 83rd, and 95th percentile projections from SSP2-4.5 ensemble runs (Figure 4).
+_Table 2. Input Assumptions for the MP29 Future Scenarios applied for FWOA._
+
+<table>
+<thead>
+<tr><th>Environmental Input</th><th>Modeled Values or Rates</th><th>How it is represented</th><th>Role in MP29 modeling</th><th>Source</th></tr>
+</thead>
+<tbody>
+<tr><td>Sea Level Rise</td><td>Increase of 0.16 to 0.81 m (2020–2079)</td><td>Rate changes over time, not spatially; varies by future scenario</td><td>Directly impacts water level</td><td>SSP2-4.5 5th to 95th percentile projections (downscaled)</td></tr>
+<tr><td>Subsidence*</td><td>Range: &lt;2 to &gt;18 mm/year</td><td rowspan="2">Spatially variable rates held constant over time; applied consistently across future scenarios.</td><td rowspan="2">Directly impacts elevation</td><td>Derived from Benchmark-based observations, interpolated spatially</td></tr>
+<tr><td>Shallow Soil Factor*</td><td>Range: -6 to &gt;2 mm/year</td><td>Derived from CRMS observations of surface elevation change, by ICM eco-region; not included in subsidence</td></tr>
+<tr><td>Precipitation</td><td rowspan="4">Variable over 50 years</td><td rowspan="5">Atmospheric and other boundary conditions are spatially varied and vary over time due to seasonal trends and other atmospheric forcings. Long term changes to these trends (e.g., warmer temperatures) are derived from SSP2-4.5 50th percentile climate projections and are applied consistently across all future scenarios.</td><td rowspan="5">Provide boundary forcings that influence hydrology, vegetation, and habitat suitability</td><td rowspan="2">Future changes from SSP2-4.5 50th percentile climate projections that are then applied to spatial and seasonal trends determined from historic data</td></tr>
+<tr><td>Temperature</td></tr>
+<tr><td>Evapotranspiration</td><td>Changes from historic temperature are used to estimate ET using the Hargreaves-Samani formulation</td></tr>
+<tr><td>Tributary Flows</td><td>Changes from historic precipitation and seasonal wetness used to develop representative riverine flow boundaries</td></tr>
+<tr><td>River Flow (Mississippi and Atchafalaya)</td><td>Slight increase over 50 years</td><td>US Army Corps of Engineers (ERDC) projections of continental-scale river flows (GFDL-ESM2G, CMIP5 RCP 4.5)</td></tr>
+<tr><td>Storm Intensity</td><td>5% increase over 50 years</td><td>Linear change over time to central pressure deficit probability, applied consistently across future scenarios.</td><td>Influences storm surge</td><td>Assumptions based on assessment from Knutson et al., 2020 and 2021</td></tr>
+<tr><td>Population (and structure inventory)</td><td>No change over 50 years</td><td>Spatially variable; applied consistently across future scenarios</td><td>Contributes to storm surge-based flood risk damages</td><td>Defined with data from existing conditions (e.g., U.S. Census Bureau, NSI 26 structure data)</td></tr>
+</tbody>
+</table>
+
+\* **Subsidence**, **Shallow Soil Factor (SSF)**, and accretion contribute to vertical land motion, but accretion is driven by the accumulation of organic and mineral material, which is dynamically calculated by the ICM.
+
+For FWOA simulations, five sea level rise rates were modeled, all derived from downscaled SSP2-4.5 projections averaged across six Gulf gauges with vertical land motion excluded (because vertical land motion is addressed in other parts of the modeling process). Modeled sea level rise rates represent the 5th, 17th, 50th, 83rd, and 95th percentile projections from SSP2-4.5 ensemble runs. Plotting these SLR projections with observed data and extrapolated trends from that data demonstrates that SLR projected for SSP2-4.5 50th represents a good approximation of what to expect if current trends continue (Figure 4).
 
 <figure>
 
@@ -41,17 +53,23 @@ Sea level rise is the one environmental input that varies across scenarios. For 
 
 ### Project Selection Scenarios
 
-Two future scenarios will support Candidate Project Evaluation and selection for MP29: MP29 Future Scenario A and MP29 Future Scenario B (Table 2). MP29 Future Scenario A applies a relatively lower sea level rise condition of 0.39 m from 2020 through 2079 that comes from the CMIP6 SSP2-4.5 50th- percentile projections and can be interpreted as a continuation of current trends. MP29 Future Scenario B applies a relatively higher condition of 0.81 m from 2020 through 2079 that comes from the CMIP6 SSP2-4.5 95th- percentile projections and can be interpreted as a “what if” scenario representing worse, but not worst, case conditions (Figure 4). Candidate project benefits will be evaluated across both project selection scenarios to check for robustness across possible future conditions.
+Two future scenarios will support Candidate Project Evaluation and selection for MP29: MP29 Future Scenario A and MP29 Future Scenario B (Table 3). MP29 Future Scenario A applies a relatively lower sea level rise condition of 0.39 m from 2020 through 2079 that comes from the CMIP6 SSP2-4.5 50th-percentile projections and can be interpreted as a continuation of current emissions and policy trends. MP29 Future Scenario B applies a relatively higher condition of 0.81 m from 2020 through 2079 that comes from the CMIP6 SSP2-4.5 95th-percentile projections and can be interpreted as a “what if” scenario representing worse, but not worst, case conditions (Figure 4). Candidate Project benefits will be evaluated using both project selection scenarios to check for robustness across two plausible future conditions.
 
-Projected sea level differs by a relatively small amount between MP29 Future Scenarios A and B in the near-term because their rise is constrained by observed trends and processes already under way (Figure 4). The projections spread apart over time as uncertainty related to other processes, like ocean warming and icesheet and glacier loss, accumulates. In general, because MP29 Future Scenario B models a relatively higher rate of sea level rise, it is expected to produce greater land loss and deeper storm surge flooding than Scenario A, which models a relatively lower rate of sea level rise over 50 years. Because differences in projected sea level rise increase over time between the two project selection scenarios, greater differences in modeled outputs and metrics between the two scenarios are also expected further into the future.
+Projected sea level differs by a relatively small amount between MP29 Future Scenarios A and B in the near-term because their rise is constrained by observed trends and processes already under way (Figure 4). The projections spread apart over time as uncertainty related to other processes, like ocean warming and icesheet and glacier loss, accumulates. In general, because MP29 Future Scenario B models a relatively higher rate of sea level rise, it is expected to produce greater land loss and deeper storm surge flooding than Scenario A. Because differences in projected sea level rise increase over time between the two project selection scenarios, greater differences in modeled outputs and metrics between the two scenarios are also expected further into the future.
 
-_Table 2. Sea level rise assumptions for MP29 Future Scenario A and Scenario B._
+_Table 3. Sea level rise assumptions for MP29 Future Scenario A and Scenario B._
 
 | Scenario | SLR Rate Modeled | Role in MP29 Candidate Project Evaluation | Source |
 | --- | --- | --- | --- |
-| MP29 Future Scenario A | 1.27 ft (0.39 m), sea level rise 2020–2080 | Relatively lower MP29 project-selection sea-level-rise scenario. | CMIP6 SSP2-4.5 50th-percentile sea-level-rise projections (6 gages, vertical land motion excluded). |
-| MP29 Future Scenario B | 2.64 ft (0.81 m), sea level rise 2020–2080 | Relatively higher MP29 project-selection sea-level-rise scenario. | CMIP6 SSP2-4.5 95th-percentile sea-level-rise projections (6 gages, vertical land motion excluded). |
+| MP29 Future Scenario A | **1.27 ft** (0.39 m), sea level rise 2020–2079 | Relatively lower MP29 project-selection sea-level-rise scenario | CMIP6 SSP2-4.5 50th-percentile sea-level-rise projections (6 gages, vertical land motion excluded) |
+| MP29 Future Scenario B | **2.64 ft** (0.81 m), sea level rise 2020–2079 | Relatively higher MP29 project-selection sea-level-rise scenario | CMIP6 SSP2-4.5 95th-percentile sea-level-rise projections (6 gages, vertical land motion excluded) |
 
 ### Interpreting Results Across Scenarios
 
-Comparing [scenario-specific results](../results/index.md#scenario-specific-fwoa-results) across future scenarios shows how the direction or size changes with variable assumptions for sea level rise. Similar patterns indicate less sensitivity to the selected sea level rise assumption, while different patterns can help point to thresholds triggering shifts in modeled dynamics. Confidence products new for MP29 (i.e., [confidence-weighted land/water](../results/confidence-weighting.md#confidence-weighted-land-water) and [confidence-weighted land change](../results/confidence-weighting.md#confidence-weighted-land-change)) can provide additional context related to scenario assumptions that may improve understanding of possible future conditions and help inform decisions. As for any modeled results, these outputs should be considered along with documented limitations related to [model performance](./predictive-models.md#model-performance) and other technical information.
+Comparing [model outputs](../results/index.md#scenario-specific-fwoa-results) across future scenarios shows the effects of variable assumptions for sea level rise. Similar patterns indicate less sensitivity to the selected sea level rise assumption, while different patterns among scenarios improve understanding of modeled dynamics. Confidence products new for MP29 (i.e., [confidence-weighted land/water](../results/confidence-weighting.md#confidence-weighted-land-water) and [confidence-weighted land change](../results/confidence-weighting.md#confidence-weighted-land-change)) can provide additional context related to the impact of scenario assumptions that may improve understanding of possible future conditions and help inform decisions. As for any modeled results, these outputs should be considered along with relevant technical documentation.
+
+:::note
+
+Technical documentation for master plan modeling tools is available from the 2023 Coastal Master Plan. Updated documentation for MP29 will be shared when available.
+
+:::

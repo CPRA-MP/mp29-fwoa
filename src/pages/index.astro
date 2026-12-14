@@ -8,18 +8,21 @@ import StoryLabel from "@/components/story/StoryLabel.astro";
 
 import { Content as OpeningPurposeAndContext } from "@/story/_01-opening-purpose-and-context.md";
 import { Content as FormationOfSouthLouisiana } from "@/story/_02-formation-of-south-louisiana.md";
-import { Content as VisualizingCoastalChange } from "@/story/_03-visualizing-coastal-change.mdx";
+import { Content as VisualizingCoastalChange } from "@/story/_03-visualizing-coastal-change.md";
 import { Content as MappingHistoricalLandChange } from "@/story/_04-mapping-historical-land-change.md";
-import { Content as AFutureWithoutAction } from "@/story/_06-a-future-without-action.md";
-import { Content as IdentifyingLandAndWaterInTheFuture } from "@/story/_07-identifying-land-and-water-in-the-future.md";
-import { Content as Y2029InitialConditions } from "@/story/_08-2029-initial-conditions.md";
-import { Content as UnderstandingLandChange } from "@/story/_09-understanding-land-change.md";
-import { Content as Y2040 } from "@/story/_11-2040.md";
-import { Content as Y2050 } from "@/story/_12-2050.md";
-import { Content as Y2060 } from "@/story/_13-2060.md";
-import { Content as Y2070 } from "@/story/_14-2070.md";
-import { Content as KeyTakeawayChangeBuildsOverTime } from "@/story/_15-key-takeaway-change-builds-over-time.md";
-import { Content as CallToAction } from "@/story/_16-call-to-action.md";
+import { Content as HistoricalLandChange } from "@/story/_05-historical-land-change.md";
+import { Content as PredictiveModeling } from "@/story/_06-predictive-modeling-and-future-scenarios.md";
+import { Content as Y2029InitialConditions } from "@/story/_07-2029-initial-conditions.md";
+import { Content as LandChange } from "@/story/_08-land-change.md";
+import { Content as ConfidenceWeightedLandChange } from "@/story/_09-confidence-weighted-land-change.md";
+import { Content as AFutureWithoutAction } from "@/story/_10-a-future-without-action.md";
+import { Content as Y2040s } from "@/story/_12-2040s.md";
+import { Content as Y2050s } from "@/story/_13-2050s.md";
+import { Content as Y2060s } from "@/story/_14-2060s.md";
+import { Content as Y2070s } from "@/story/_15-2070s.md";
+import { Content as SummaryOfFutureLandChange } from "@/story/_16-summary-of-future-land-change.md";
+import { Content as Closing } from "@/story/_17-closing.md";
+import { Content as CallToAction } from "@/story/_18-call-to-action.md";
 
 const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_confidence_legend.svg`;
 ---
@@ -61,15 +64,19 @@ const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_conf
     <StoryLabel startFrame={31} endFrame={34}>1985-2004</StoryLabel>
     <StoryLabel startFrame={34} endFrame={38}>2004-2024</StoryLabel>
 
-    <StoryPage startFrame={21} endFrame={35}>
+    <StoryPage startFrame={21} endFrame={28}>
       <MappingHistoricalLandChange />
     </StoryPage>
 
-    {/* Blank: the producers' cut has an extra section here (frames 35-42). */}
+    <StoryPage startFrame={28} endFrame={35}>
+      <HistoricalLandChange />
+    </StoryPage>
+
+    {/* Blank */}
     <StoryPage startFrame={35} endFrame={42} />
 
     <StoryPage startFrame={42} endFrame={49}>
-      <AFutureWithoutAction />
+      <PredictiveModeling />
     </StoryPage>
 
     <StoryPage startFrame={49} endFrame={56}>
@@ -77,16 +84,16 @@ const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_conf
     </StoryPage>
 
     <StoryPage startFrame={56} endFrame={63}>
-      <UnderstandingLandChange />
+      <LandChange />
     </StoryPage>
 
     <StoryPage startFrame={63} endFrame={70}>
-      <IdentifyingLandAndWaterInTheFuture />
+      <ConfidenceWeightedLandChange />
     </StoryPage>
 
-    {/* Blank: the video's "A Future Without Action" card over the aerial. The
-        video has no 2030s yet, so its decades start at 2040 (frame 77). */}
-    <StoryPage startFrame={70} endFrame={77} />
+    <StoryPage startFrame={70} endFrame={77}>
+      <AFutureWithoutAction />
+    </StoryPage>
 
     <StoryLabel startFrame={77} endFrame={84}>2040s</StoryLabel>
     <StoryLabel startFrame={84} endFrame={91}>2050s</StoryLabel>
@@ -109,15 +116,18 @@ const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_conf
       ))
     }
 
-    {/* Y2030 is left out until the video has 2030s frames. */}
-    <StoryPage startFrame={77} endFrame={84}><Y2040 /></StoryPage>
-    <StoryPage startFrame={84} endFrame={91}><Y2050 /></StoryPage>
-    <StoryPage startFrame={91} endFrame={98}><Y2060 /></StoryPage>
-    {/* Runs over the video's "Summary of Future Land Change" aerial (105-112). */}
-    <StoryPage startFrame={98} endFrame={112}><Y2070 /></StoryPage>
+    {/* _11-2030s.md is left out until the video has 2030s frames. */}
+    <StoryPage startFrame={77} endFrame={84}><Y2040s /></StoryPage>
+    <StoryPage startFrame={84} endFrame={91}><Y2050s /></StoryPage>
+    <StoryPage startFrame={91} endFrame={98}><Y2060s /></StoryPage>
+    <StoryPage startFrame={98} endFrame={105}><Y2070s /></StoryPage>
+
+    <StoryPage startFrame={105} endFrame={112}>
+      <SummaryOfFutureLandChange />
+    </StoryPage>
 
     <StoryPage startFrame={112} endFrame={119}>
-      <KeyTakeawayChangeBuildsOverTime />
+      <Closing />
     </StoryPage>
 
     <StoryCallToActionPage>
