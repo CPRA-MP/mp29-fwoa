@@ -14,7 +14,6 @@ import { Content as AFutureWithoutAction } from "@/story/_06-a-future-without-ac
 import { Content as IdentifyingLandAndWaterInTheFuture } from "@/story/_07-identifying-land-and-water-in-the-future.md";
 import { Content as Y2029InitialConditions } from "@/story/_08-2029-initial-conditions.md";
 import { Content as UnderstandingLandChange } from "@/story/_09-understanding-land-change.md";
-import { Content as Y2030 } from "@/story/_10-2030.md";
 import { Content as Y2040 } from "@/story/_11-2040.md";
 import { Content as Y2050 } from "@/story/_12-2050.md";
 import { Content as Y2060 } from "@/story/_13-2060.md";
@@ -36,75 +35,88 @@ const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_conf
     editUrl: false,
   }}
 >
-  {/* Two frames per page-height gives even the shortest interval (f98–101)
-      room for the takeaway card to settle before the call to action. */}
+  {/* Two frames per page-height: each 7-frame section is 3.5 page-heights. */}
   <VideoStory
     id="overview"
-    src="https://files.mpdap.coastal.la.gov/static/video/intro-20261027.mp4"
+    src="https://files.mpdap.coastal.la.gov/static/video/intro-20261214.mp4"
     framesPerPageHeight={2}
   >
-    <StoryTitlePage startFrame={0} endFrame={11}>
+    {/* Frames follow the producers' 7-frame plan (scratch/fwoa_overview/Refined
+        Timing): a section starts every 7 frames from 0 to 119. */}
+    <StoryTitlePage startFrame={0} endFrame={7}>
       <OpeningPurposeAndContext />
     </StoryTitlePage>
 
-    <StoryPage startFrame={11} endFrame={17}>
+    <StoryPage startFrame={7} endFrame={14}>
       <FormationOfSouthLouisiana />
     </StoryPage>
 
-    <StoryPage startFrame={17} endFrame={23}>
+    <StoryPage startFrame={14} endFrame={21}>
       <VisualizingCoastalChange />
     </StoryPage>
 
-    <StoryLabel startFrame={23} endFrame={25}>1932</StoryLabel>
-    <StoryLabel startFrame={25} endFrame={27}>1932-1956</StoryLabel>
-    <StoryLabel startFrame={27} endFrame={29}>1956-1985</StoryLabel>
-    <StoryLabel startFrame={29} endFrame={31}>1985-2004</StoryLabel>
-    <StoryLabel startFrame={31} endFrame={38}>2004-2024</StoryLabel>
+    <StoryLabel startFrame={21} endFrame={24}>1932</StoryLabel>
+    <StoryLabel startFrame={24} endFrame={28}>1932-1956</StoryLabel>
+    <StoryLabel startFrame={28} endFrame={31}>1956-1985</StoryLabel>
+    <StoryLabel startFrame={31} endFrame={34}>1985-2004</StoryLabel>
+    <StoryLabel startFrame={34} endFrame={38}>2004-2024</StoryLabel>
 
-    <StoryPage startFrame={23} endFrame={38}>
+    <StoryPage startFrame={21} endFrame={35}>
       <MappingHistoricalLandChange />
     </StoryPage>
 
-    {/* Frame ranges for these four cards are provisional until the new video
-        (land confidence / 2029 initial conditions / land change frames) is ready. */}
-    <StoryPage startFrame={38} endFrame={40}>
+    {/* Blank: the producers' cut has an extra section here (frames 35-42). */}
+    <StoryPage startFrame={35} endFrame={42} />
+
+    <StoryPage startFrame={42} endFrame={49}>
       <AFutureWithoutAction />
     </StoryPage>
 
-    <StoryPage startFrame={40} endFrame={42}>
-      <IdentifyingLandAndWaterInTheFuture />
-    </StoryPage>
-
-    <StoryPage startFrame={42} endFrame={45}>
+    <StoryPage startFrame={49} endFrame={56}>
       <Y2029InitialConditions />
     </StoryPage>
 
-    <StoryPage startFrame={45} endFrame={48}>
+    <StoryPage startFrame={56} endFrame={63}>
       <UnderstandingLandChange />
     </StoryPage>
 
-    <StoryLabel startFrame={43} endFrame={53}>2030s</StoryLabel>
-    <StoryLabel startFrame={53} endFrame={63}>2040s</StoryLabel>
-    <StoryLabel startFrame={63} endFrame={73}>2050s</StoryLabel>
-    <StoryLabel startFrame={73} endFrame={83}>2060s</StoryLabel>
-    <StoryLabel startFrame={83} endFrame={93}>2070s</StoryLabel>
+    <StoryPage startFrame={63} endFrame={70}>
+      <IdentifyingLandAndWaterInTheFuture />
+    </StoryPage>
+
+    {/* Blank: the video's "A Future Without Action" card over the aerial. The
+        video has no 2030s yet, so its decades start at 2040 (frame 77). */}
+    <StoryPage startFrame={70} endFrame={77} />
+
+    <StoryLabel startFrame={77} endFrame={84}>2040s</StoryLabel>
+    <StoryLabel startFrame={84} endFrame={91}>2050s</StoryLabel>
+    <StoryLabel startFrame={91} endFrame={98}>2060s</StoryLabel>
+    <StoryLabel startFrame={98} endFrame={105}>2070s</StoryLabel>
 
     {/* Light frosted card in both modes: the legend SVG's text is dark. */}
-    <StoryLabel
-      startFrame={43}
-      endFrame={93}
-      class="!top-[calc(var(--header-height)+20px)] !bottom-auto p-3 rounded-2xl bg-[rgb(237_247_247/0.9)] shadow-(--fwoa-surface-shadow) backdrop-blur-md [&_img]:block [&_img]:w-[340px] [&_img]:max-w-[40dvw]"
-    >
-      <img src={legendSrc} alt="Land change and confidence legend" />
-    </StoryLabel>
+    {
+      [
+        [63, 69],
+        [77, 105],
+      ].map(([startFrame, endFrame]) => (
+        <StoryLabel
+          startFrame={startFrame}
+          endFrame={endFrame}
+          class="!top-[calc(var(--header-height)+20px)] !bottom-auto p-3 rounded-2xl bg-[rgb(237_247_247/0.9)] shadow-(--fwoa-surface-shadow) backdrop-blur-md [&_img]:block [&_img]:w-[340px] [&_img]:max-w-[40dvw]"
+        >
+          <img src={legendSrc} alt="Land change and confidence legend" />
+        </StoryLabel>
+      ))
+    }
 
-    <StoryPage startFrame={48} endFrame={53}><Y2030 /></StoryPage>
-    <StoryPage startFrame={53} endFrame={63}><Y2040 /></StoryPage>
-    <StoryPage startFrame={63} endFrame={73}><Y2050 /></StoryPage>
-    <StoryPage startFrame={73} endFrame={83}><Y2060 /></StoryPage>
-    <StoryPage startFrame={83} endFrame={98}><Y2070 /></StoryPage>
+    {/* Y2030 is left out until the video has 2030s frames. */}
+    <StoryPage startFrame={77} endFrame={84}><Y2040 /></StoryPage>
+    <StoryPage startFrame={84} endFrame={91}><Y2050 /></StoryPage>
+    <StoryPage startFrame={91} endFrame={98}><Y2060 /></StoryPage>
+    {/* Runs over the video's "Summary of Future Land Change" aerial (105-112). */}
+    <StoryPage startFrame={98} endFrame={112}><Y2070 /></StoryPage>
 
-    <StoryPage startFrame={98} endFrame={101}>
+    <StoryPage startFrame={112} endFrame={119}>
       <KeyTakeawayChangeBuildsOverTime />
     </StoryPage>
 
