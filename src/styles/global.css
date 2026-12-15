@@ -168,6 +168,23 @@ body {
   background-color: var(--sl-color-accent-low);
 }
 
+/* Note badges (e.g. "Coming soon" in the sidebar) as a muted teal tag rather
+   than Starlight's bright blue with white monospace text. */
+:root {
+  --sl-badge-note-bg: var(--sl-color-accent-low);
+  --sl-badge-note-border: var(--sl-color-gray-5);
+  --sl-badge-note-text: var(--sl-color-gray-3);
+}
+:root[data-theme="light"] {
+  --sl-badge-note-bg: var(--sl-color-gray-6);
+  --sl-badge-note-border: var(--sl-color-gray-5);
+  --sl-badge-note-text: var(--sl-color-gray-3);
+}
+.sidebar-content .sl-badge {
+  font-family: var(--sl-font);
+  border-radius: 999px;
+}
+
 /* MiniPortal (mp-ui) expects Tailwind's preflight, which this site leaves
    out: without it, buttons and links don't take the component's text color. */
 @layer base {
