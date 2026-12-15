@@ -353,13 +353,21 @@ figcaption {
   padding: 10px;
 }
 .cpra-map-legend h2 {
-  /* Not Starlight's heading color: the legend panel stays white in dark mode. */
+  /* Not Starlight's heading color: the legend's own, light or dark with the map. */
   color: inherit;
   font-size: 12px;
   font-weight: bold;
 }
 .cpra-map-legend h2 .subtitle {
   font-weight: normal;
+}
+/* Swatch colors are drawn as background images over white, so translucent
+   colors look as they do over the (always light) base map, even when the
+   legend panel is dark. */
+.cpra-map-legend .discrete-symbol,
+.cpra-map-legend .continuous-symbol,
+.cpra-map-legend .layout-symbol {
+  background-color: white;
 }
 .cpra-map-legend .discrete-symbol {
   border: 1px solid #ccc;
@@ -449,4 +457,73 @@ figcaption {
 .cpra-map-legend .layout-arrow.right::before {
   border-left: 7px solid #555;
   right: -1px;
+}
+
+/* From mp-ui's base-map.css: dark overrides for the controls MapLibre draws
+   over a map in dark mode (the legend and the attribution), and pin labels. */
+.cpra-map-dark .maplibregl-ctrl-group {
+  background: #171717;
+}
+.cpra-map-dark .maplibregl-ctrl-group:not(:empty) {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+}
+
+.cpra-map-dark .cpra-map-legend {
+  color: #f5f5f5;
+}
+.cpra-map-dark .cpra-map-legend .discrete-symbol,
+.cpra-map-dark .cpra-map-legend .layout-symbol {
+  border-color: #525252;
+}
+.cpra-map-dark .cpra-map-legend .continuous-ticks .tick::before {
+  background-color: #f5f5f5;
+}
+.cpra-map-dark .cpra-map-legend .layout-caption {
+  color: #a3a3a3;
+}
+.cpra-map-dark .cpra-map-legend .layout-arrow {
+  background-color: #a3a3a3;
+}
+.cpra-map-dark .cpra-map-legend .layout-arrow.left::before {
+  border-right-color: #a3a3a3;
+}
+.cpra-map-dark .cpra-map-legend .layout-arrow.right::before {
+  border-left-color: #a3a3a3;
+}
+
+.cpra-map-dark .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background-color: rgba(23, 23, 23, 0.6);
+  color: #f5f5f5;
+}
+.cpra-map-dark .maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: #171717;
+}
+.cpra-map-dark .maplibregl-ctrl-attrib a {
+  color: rgba(255, 255, 255, 0.75);
+}
+/* The info icon is a black SVG background image. */
+.cpra-map-dark .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
+/* A pin's label, drawn over the white dot in the head of MapLibre's default marker
+   (27 x 41 px, dot centered 13.5 px from its top left), widening for longer labels. */
+.cpra-pin-label {
+  position: absolute;
+  left: 13.5px;
+  top: 13.5px;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border-radius: 9px;
+  background: #fff;
+  color: #171717;
+  font:
+    700 11px/17px system-ui,
+    sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
 }

@@ -290,41 +290,34 @@ function MiniPortalContent({
   ]);
 
   return (
-    <div className="relative border bg-popover mb-6">
-      <Suspense>
-        <MiniPortalToolbar
-          title={title}
-          projectModelGroups={projectModelGroups}
-          checkedModelGroups={checkedModelGroups}
-          onToggleModelGroup={toggleModelGroup}
-          timeRange={timeRange}
-          {...dataProps}
-        />
-        <div className="h-125 max-h-[40vh] relative">
-          <Map className="h-125 max-h-[40vh]" styleParams={styleParams} />
-          <MiniPortalInstructions />
-        </div>
-      </Suspense>
-      <Suspense>
-        {selectedGeographies.length > 0 && (
-          <div className="h-125 max-h-[40vh] p-3">
-            {/* mp-ui's ThemeProvider only knows its own localStorage key and
-                the OS prefers-color-scheme, so it ignores the site's color mode
-                toggle. Point it at a key nothing writes so defaultTheme always
-                wins, and remount on toggle since it reads defaultTheme only
-                once. Chart is its only consumer, so wrap just the chart to keep
-                the toggle from remounting (and reloading) the map. */}
-            <ThemeProvider
-              key={colorMode}
-              defaultTheme={colorMode}
-              storageKey="mp29-fwoa-mini-portal-theme"
-            >
-              <Chart />
-            </ThemeProvider>
+    // mp-ui's ThemeProvider follows the site's color mode toggle through its
+    // `theme` prop. The map (its controls and hover popup) and the chart both
+    // read it.
+    <ThemeProvider theme={colorMode}>
+      <div className="relative border bg-popover mb-6">
+        <Suspense>
+          <MiniPortalToolbar
+            title={title}
+            projectModelGroups={projectModelGroups}
+            checkedModelGroups={checkedModelGroups}
+            onToggleModelGroup={toggleModelGroup}
+            timeRange={timeRange}
+            {...dataProps}
+          />
+          <div className="h-125 max-h-[40vh] relative">
+            <Map className="h-125 max-h-[40vh]" styleParams={styleParams} />
+            <MiniPortalInstructions />
           </div>
-        )}
-      </Suspense>
-    </div>
+        </Suspense>
+        <Suspense>
+          {selectedGeographies.length > 0 && (
+            <div className="h-125 max-h-[40vh] p-3">
+              <Chart />
+            </div>
+          )}
+        </Suspense>
+      </div>
+    </ThemeProvider>
   );
 }
 
