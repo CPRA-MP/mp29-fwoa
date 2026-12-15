@@ -75,6 +75,12 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // @astrojs/react-renderer lists react-dom/client for pre-bundling, but it
+    // doesn't end up in the dev optimizer's deps. The dev server then serves
+    // react-dom's CommonJS client.js raw, and every React island fails to
+    // hydrate ("does not provide an export named 'createRoot'"). Production
+    // builds are unaffected.
+    optimizeDeps: { include: ["react-dom/client"] },
     resolve: {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
       dedupe: ["react", "react-dom", "jotai", "jotai-effect", "jotai-scope"],
