@@ -14,24 +14,7 @@ Modeling is a fundamental component of the coastal master planning process, both
 
 <figure>
 
-```mermaid
----
-config:
-  flowchart:
-    curve: linear
-    wrappingWidth: 400
----
-flowchart LR
-  CP["CANDIDATE<br/>PROJECTS"] --> MODEL["MODEL FUTURE<br/>WITHOUT ACTION &<br/>PROJECT BENEFITS"]
-  MODEL -- "Analysis &<br/>Decision Making" --> SP["SELECTED<br/>PROJECTS"]
-
-  classDef input fill:#1e8fc6,stroke:#1e8fc6,color:#fff,font-weight:bold
-  classDef run fill:#45aa94,stroke:#45aa94,color:#fff,font-weight:bold
-  classDef result fill:#a6d35a,stroke:#a6d35a,color:#fff,font-weight:bold
-  class CP input
-  class MODEL run
-  class SP result
-```
+![Coastal master planning process: Candidate Projects feed into modeling of the Future Without Action and project benefits, which, through analysis and decision making, lead to Selected Projects.](./mp29-planning-process.svg)
 
 <figcaption><em>Figure 1. Coastal Master Planning Process</em></figcaption>
 

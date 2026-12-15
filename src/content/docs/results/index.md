@@ -16,22 +16,7 @@ CPRA plans, implements, and manages restoration and risk reduction efforts acros
 
 <figure>
 
-```mermaid
----
-config:
-  flowchart:
-    curve: linear
----
-flowchart LR
-  FWOA["FUTURE WITHOUT ACTION"] --> CPE["CANDIDATE PROJECT EFFECTS"]
-  FWA["FUTURE WITH ACTION"] --> CPE
-  CPE --> PS["PROJECT SELECTION"]
-
-  classDef run fill:#45aa94,stroke:#45aa94,color:#fff,font-weight:bold
-  classDef result fill:#a6d35a,stroke:#a6d35a,color:#fff,font-weight:bold
-  class FWOA,FWA run
-  class CPE,PS result
-```
+![Flowchart: Future Without Action and Future With Action results are compared to estimate Candidate Project Effects, which inform Project Selection.](./fwoa-fwa-flowchart.svg)
 
 <figcaption>Figure 1. CPRA compares a modeled future without action to modeled futures that include MP29 Candidate Projects to quantify how Candidate Projects may affect future conditions. Those effects are then analyzed to help CPRA determine which Candidate Projects to include in the Coastal Master Plan.</figcaption>
 
@@ -39,7 +24,7 @@ flowchart LR
 
 :::note
 
-As MP29 development continues, CPRA will run Future With Action (FWA) simulations that use the same initial conditions, planning period, and future scenarios as FWOA. Each FWA simulation will include MP29 Candidate Projects. CPRA will compare FWA results with FWOA results to estimate project effects (i.e., benefits and/or other impacts) and to select projects that advance long-term restoration and risk reduction goals.
+As MP29 development continues, CPRA will run Future With Action (FWA) simulations that use the same Initial Conditions, planning period, and future scenarios as FWOA. Each FWA simulation will include MP29 Candidate Projects. CPRA will compare FWA results with FWOA results to estimate project effects (i.e., benefits and/or other impacts) and to select projects that advance long-term restoration and risk reduction goals.
 
 :::
 
@@ -62,3 +47,25 @@ FWOA modeling examines how the coast could change if no additional projects are 
 FWOA outputs are available for multiple scenarios, each assuming a different rate of sea level rise. For the currently available outputs, all scenarios draw on the CMIP6 SSP2-4.5 scenario for climate forcings, which represents “middle-of-the-road” conditions in which recent greenhouse gas emissions trends and current policies continue. Each scenario also includes future trajectories for environmental variables such as precipitation and temperature (also derived from CMIP6 SSP2-4.5) and for subsidence (sinking of the ground). These other climate-related conditions vary spatially and/or over time but not between scenarios.
 
 After FWA runs are complete, CPRA will use results from two scenarios for project selection: **MP29 Scenarios A and B.** **MP29 Scenario A is a more central projection** that represents the median estimates based on “middle-of-the-road” climate assumptions. **MP29 Scenario B includes a less optimistic rate of sea level rise** that is less likely, but still possible, under the same climate assumptions. Scenario B is included because more rapid sea level rise, if it occurs, would significantly affect coastal conditions and the performance of some projects. Evaluating MP29 Candidate Projects under both scenarios helps identify projects expected to perform robustly across the range of possible future conditions evaluated, given related climate change assumptions.
+
+Use the menu on the left to explore the following types of FWOA results for MP29 Scenario A and MP29 Scenario B:
+
+- [Hydrology](./hydrology.mdx)
+  - [Salinity](./hydrology.mdx#salinity)
+- [Vegetation](./vegetation.mdx)
+  - [FFIBS (Forested, Fresh, Intermediate, Brackish, and Saline) Score](./vegetation.mdx#ffibs)
+  - [Vegetation Community Types](./vegetation.mdx#vegetation-community-type-vct), Coming Soon
+- [Land and Water](./land-water.mdx)
+  - [Land Type + Water Depth](./land-water.mdx#land-type-water-depth)
+  - [Land Change](./land-water.mdx#land-change)
+- [Habitat Quality](./habitat-quality.mdx)
+  - [ICM-Habitat Suitability Indices (ICM-HSIs)](./habitat-quality.mdx#icm-habitat-suitability-indices-icm-hsis)
+  - [ICM-Habitat Diversity Index (ICM-HDI)](./habitat-quality.mdx#icm-habitat-diversity-index-icm-hdi), Coming Soon
+  - [ICM-Wetland Value Assessments (ICM-WVA)](./habitat-quality.mdx#icm-wetland-value-assessments-icm-wvas), Coming Soon
+
+## Multi-Scenario FWOA Results {#multi-scenario-fwoa-results}
+
+Confidence-weighted metrics that combine results across multiple scenarios are new for MP29. They show how consistently the model identifies a location as land (including vegetated wetlands, bareground, and flotant, or floating, marsh) or water (shallow or deep) across five sea level rise scenarios, including MP29 Scenarios A and B. The rates for these scenarios represent 5th to 95th percentile projections from the range produced by climate models based on “middle-of-the-road” assumptions related to policy and emissions trends (i.e., Coupled Model Intercomparison Project Phase 6 [CMIP6] scenario SSP2-4.5). The more consistent the results, the higher the confidence that modeled coastal change at that location will follow a similar pattern across the range of sea level rise rates evaluated. Use the menu on the left to explore the following types of multi-scenario confidence-weighted FWOA results:
+
+- [Confidence-Weighted Land/Water](./confidence-weighting.mdx#confidence-weighted-land-water)
+- [Confidence-Weighted Land Change](./confidence-weighting.mdx#confidence-weighted-land-change)

@@ -9,7 +9,7 @@ The coastal master plan modeling process begins with establishment of existing c
 
 <figure>
 
-![2029 Coastal Master Plan Modeling Framework: current landscape data and constructed projects establish existing conditions (2024); a spin-up (2025-2029) adds initial conditions projects to produce initial conditions (2029); future simulations (2030-2080) apply projected future conditions and candidate projects, producing a range of FWOA results across future scenarios and project effects from comparing FWOA vs. FWA.](./mp29-modeling-framework.png)
+![MP29 Modeling Framework: constructed projects (completed as of end of 2024) and current landscape data (topobathy DEM, land/water, vegetation/land use-land cover) establish Existing Conditions (2024). A model spin-up, which adds initial conditions projects likely to be built by 2029, calibrates the model and determines Initial Conditions (2029). Projected future conditions (sea level rise, vertical land movement, precipitation, temperature, evapotranspiration, Mississippi River hydrograph, tributary flows, tropical cyclone intensity), derived from best available data, drive the simulations. Future simulations from 2030 to 2080 run without projects (FWOA) and with Candidate Projects that passed screening (FWA). For each year, the range of results across multiple future scenarios gives the possible futures, and project effects are the difference between FWOA and FWA.](./mp29-modeling-framework.svg)
 
 <figcaption>Figure 3. MP29 Modeling Framework. The figure summarizes the relationship among input data, existing and initial conditions, future simulations, and calculation of candidate project effect.</figcaption>
 </figure>

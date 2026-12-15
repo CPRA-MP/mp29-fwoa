@@ -7,7 +7,7 @@ sidebar:
 
 <figure>
 
-![MP29 Predictive Models: the Integrated Compartment Model (ICM) landscape model, and the storm surge-based flood risk models, Storm Surge and Wave Models (ADCIRC + SWAN) and the Coastal Louisiana Risk Assessment Model (CLARA).](./mp29-predictive-models.png)
+![MP29 Predictive Models: the Integrated Compartment Model (ICM) is the landscape model. Its outputs feed the Storm Surge and Wave Models (ADCIRC + SWAN) and the Coastal Louisiana Risk Assessment Model (CLARA), which together make up the Storm Surge-Based Flood Risk Models. ADCIRC + SWAN outputs feed CLARA.](./mp29-predictive-models.svg)
 
 <figcaption>Figure 2. MP29 Predictive Models</figcaption>
 </figure>

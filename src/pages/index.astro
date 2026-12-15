@@ -24,7 +24,30 @@ import { Content as SummaryOfFutureLandChange } from "@/story/_16-summary-of-fut
 import { Content as Closing } from "@/story/_17-closing.md";
 import { Content as CallToAction } from "@/story/_18-call-to-action.md";
 
-const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_confidence_legend.svg`;
+const imgBase = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/`;
+
+// SCAPE's legends, overlaid on the video frames whose maps they describe. Each
+// `frames` entry is a [startFrame, endFrame) range; `width` is in CSS pixels.
+const legends = [
+  {
+    src: "legend-historical-land-change.svg",
+    alt: "Legend: land gain and land loss, each in a lighter shade for previous periods and a darker shade for the current period",
+    width: 230,
+    frames: [[24, 38]],
+  },
+  {
+    src: "legend-land-change.svg",
+    alt: "Legend: land gain in dark green, land loss in blue",
+    width: 150,
+    frames: [[56, 63]],
+  },
+  {
+    src: "legend-confidence-weighted-land-change.svg",
+    alt: "Legend: land gain from light to dark green and land loss from light to dark blue, darker meaning higher confidence",
+    width: 300,
+    frames: [[63, 69], [77, 105]],
+  },
+];
 ---
 
 <StarlightPage
@@ -100,20 +123,19 @@ const legendSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/land_conf
     <StoryLabel startFrame={91} endFrame={98}>2060s</StoryLabel>
     <StoryLabel startFrame={98} endFrame={105}>2070s</StoryLabel>
 
-    {/* Light frosted card in both modes: the legend SVG's text is dark. */}
+    {/* Light frosted card in both modes: the legend SVGs' text is dark. */}
     {
-      [
-        [63, 69],
-        [77, 105],
-      ].map(([startFrame, endFrame]) => (
-        <StoryLabel
-          startFrame={startFrame}
-          endFrame={endFrame}
-          class="!top-[calc(var(--header-height)+20px)] !bottom-auto p-3 rounded-2xl bg-[rgb(237_247_247/0.9)] shadow-(--fwoa-surface-shadow) backdrop-blur-md [&_img]:block [&_img]:w-[340px] [&_img]:max-w-[40dvw]"
-        >
-          <img src={legendSrc} alt="Land change and confidence legend" />
-        </StoryLabel>
-      ))
+      legends.flatMap(({ src, alt, width, frames }) =>
+        frames.map(([startFrame, endFrame]) => (
+          <StoryLabel
+            startFrame={startFrame}
+            endFrame={endFrame}
+            class="!top-[calc(var(--header-height)+20px)] !bottom-auto p-3 rounded-2xl bg-[rgb(237_247_247/0.9)] shadow-(--fwoa-surface-shadow) backdrop-blur-md [&_img]:block [&_img]:h-auto [&_img]:max-w-[40dvw]"
+          >
+            <img src={imgBase + src} alt={alt} width={width} />
+          </StoryLabel>
+        )),
+      )
     }
 
     {/* _11-2030s.md is left out until the video has 2030s frames. */}

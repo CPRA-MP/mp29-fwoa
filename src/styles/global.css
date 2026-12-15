@@ -347,6 +347,13 @@ figure {
 figcaption {
   font-style: italic;
 }
+/* SCAPE's diagrams are transparent with dark text; give them a light card in
+   dark mode. Dev serves them as `_image/?…&f=svg`; builds as `….svg`. */
+[data-theme="dark"] .sl-markdown-content img:is([src$=".svg"], [src*="f=svg"]) {
+  background: white;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
 
 .cpra-map-legend {
   color: black;

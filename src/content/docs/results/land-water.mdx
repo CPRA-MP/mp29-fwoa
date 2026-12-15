@@ -9,7 +9,7 @@ import MiniPortal from '@/components/MiniPortal.astro';
 
 export const mp29Scenarios = [[34, "A (50th)"], [35, "B (95th)"]];
 
-The results below describe how the distribution and physical characteristics of land and water may change over time under MP29 Scenarios A and B. Land Type + Water Depth shows the spatial distribution of land types and water classes for a given year. Land Change shows changes prior to 2029 (i.e., initial conditions) and where the model predicts land will persist, be gained, or be lost from initial conditions from 2029 through 2079.
+The results below describe how the distribution and physical characteristics of land and water may change over time under [MP29 Scenarios A and B](./index.md#scenario-specific-fwoa-results). Land Type + Water Depth shows the spatial distribution of land types and water classes for a given year. Land Change shows changes prior to 2029 (i.e., Initial Conditions) and where the model predicts land will persist, be gained, or be lost from Initial Conditions from 2029 through 2079.
 
 ## Land Type + Water Depth {#land-type-water-depth}
 
@@ -24,7 +24,7 @@ Land Type + Water Depth shows annual classifications of vegetated land, baregrou
   model_group_id={706}
   scenario_id={mp29Scenarios}
   calendar_year={2079}
-  geography="-90.24804,29.55313"
+  geography="-90.24804,29.55313_1"
   map="6.85/29.62/-91.35"
 />
 
@@ -32,7 +32,7 @@ Maps of Land Type + Water Depth show the spatial distribution of land types and 
 
 :::caution
 
-Data to inform baseline existing conditions for elevations of water bottoms are highly variable, which adds uncertainty to future projections of water depth.
+Data to inform baseline Existing Conditions for elevations of water bottoms are highly variable, which adds uncertainty to future projections of water depth.
 
 :::
 
@@ -53,7 +53,7 @@ Flotant loss is not extensive in Scenario A. This [location](https://mpdp.coasta
 
 ## Land Change
 
-Land Change describes modeled outcomes related to the amount and distribution of land (and water) over time compared to initial conditions. It is calculated from annual ICM outputs for landscape condition, elevation, hydrology, vegetation, and land and water classification. To determine change, results for a given future year are compared with initial conditions to estimate land gain, land loss, and net change. Results from these outputs, summarized into land loss or land gain, can be explored by year, scenario, basin, region, or other geographic area.
+Land Change describes modeled outcomes related to the amount and distribution of land (and water) over time compared to Initial Conditions. It is calculated from annual ICM outputs for landscape condition, elevation, hydrology, vegetation, and land and water classification. To determine change, results for a given future year are compared with Initial Conditions to estimate land gain, land loss, and net change. Results from these outputs, summarized into land loss or land gain, can be explored by year, scenario, basin, region, or other geographic area.
 
 <MiniPortal
   title="Land Change"
@@ -64,7 +64,7 @@ Land Change describes modeled outcomes related to the amount and distribution of
   model_group_id={706}
   scenario_id={mp29Scenarios}
   calendar_year={2079}
-  geography="-90.24804,29.55313,-91.7945,29.51108,-93.02126,29.80827"
+  geography="-90.24804,29.55313_1,-91.7945,29.51108_2,-93.02126,29.80827_3"
   map="6.85/29.62/-91.35"
 />
 
@@ -82,7 +82,7 @@ These areas that remain stable in Scenario A begin to experience loss in Scenari
 <details>
 <summary>Primary Data Sources for Land and Water Modeling</summary>
 
-- MP29 initial conditions land types and water depths
+- MP29 Initial Conditions land types and water depths
 - Digital elevation model, built from topography and bathymetry data
 - ICM-Hydro outputs
 - ICM Louisiana Vegetation Model (ICM-LAVegMod) outputs
