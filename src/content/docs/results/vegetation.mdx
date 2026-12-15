@@ -1,0 +1,87 @@
+---
+title: "Vegetation"
+description: Model results for vegetation
+sidebar:
+  order: 2
+---
+
+import MiniPortal from '@/components/MiniPortal.astro';
+
+export const mp29Scenarios = [[34, "A (50th)"], [35, "B (95th)"]];
+
+Vegetation results describe how plant communities across Louisiana’s coastal landscape may change over time in response to modeled conditions such as salinity, water levels, inundation, elevation, and distribution of land and water. Calculations are based on ICM-LAVegMod grid cells (480 m scale). This section presents two ways to classify vegetation data into habitat types: by FFIBS (Forested, Fresh, Intermediate, Brackish, and Saline) score and by Vegetation Community Type (VCT), which is coming soon.
+
+## FFIBS
+
+FFIBS habitat types classify vegetated land along a continuous gradient, from forested through saline-associated communities, based on the composition of vegetation. FFIBS categories are determined annually from ICM-LAVegMod species cover outputs. Each modeled species receives a numeric score from 0 (species that prefer the freshest conditions) to 24 (species that prefer the most saline conditions), and cover-weighted averages are then calculated for each 480 x 480 m grid cell. The weighted averages determine the habitat type: fresh forested, fresh marsh, intermediate marsh, brackish marsh, or saline marsh. Although FFIBS habitat types should track changes in salinity to some degree, this metric should not be interpreted as a direct indication of salinity since projected vegetation coverage responds to changes in salinity as well as other environmental conditions like inundation.
+
+<MiniPortal
+  title="FFIBS"
+  variable="ffibs_score"
+  grid="veg_grid_cell_v002"
+  time_unit="annual"
+  model_group_id={706}
+  scenario_id={mp29Scenarios}
+  geography="-91.01385,29.41441,-92.77441,29.72377,-89.42494,29.24865"
+  map="7.55/29.74/-91.25"
+/>
+
+FFIBS values are used in the wetland morphology subroutine of the ICM to estimate organic matter accumulation, linking vegetation composition with modeled wetland elevation processes. Year-to-year changes in FFIBS show vegetation transitions toward new habitat types, which can influence elevation and, in turn, shifts in land and water.
+
+<details>
+<summary>Dig Deeper</summary>
+
+The distribution of FFIBS habitat types in [2029](https://mpdp.coastal.la.gov/#calendar_year=2029&grid=veg_grid_cell_v002&map=7.81/29.58/-91.20&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=ffibs_score) varies across the coast. In the east, there is a general gradient from fresh forest and fresh marsh to saline marsh landward to seaward. However, west of the Atchafalaya, where fresh marsh extends to the edge of Atchafalaya Bay, patterns are less distinct. Saline marsh dominates close to the Gulf margin and adjacent to areas of increased tidal exchange, e.g., Lake Calcasieu and Marsh Island, with fresh and intermediate marsh near the Gulf Intracoastal Waterway (GIWW), west of Freshwater Bayou. Isolated pockets of fresh and intermediate marsh also occur in areas subject to hydrologic management.
+
+These patterns change only slightly by 2049 for [Scenario A](https://mpdp.coastal.la.gov/#calendar_year=2049&grid=veg_grid_cell_v002&map=7.81/29.45/-91.16&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=ffibs_score). In comparison for [Scenario B](https://mpdp.coastal.la.gov/#calendar_year=2049&grid=veg_grid_cell_v002&hover=species-stacked-bar&map=7.60/29.71/-90.86&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=ffibs_score), intermediate marsh surrounds Lake Maurepas, extends north of Lake Salvador and is diminished in Penchant at 2049. There is also a greater extent of saline marsh around Vermilion Bay. These changes are consistent with a [greater increase in salinity by 2049](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2049&grid=hydro_compartment_v002&map=7.81/29.72/-91.12&mode=diff%3Ascenario_id%3Adesc&model_group_id=706&scenario_id=34&scenario_id=35&show_projects=false&time_unit=annual&variable=sal&visualization=species-stacked-bar) for Scenario B vs. Scenario A (this map shows the difference in salinity between Scenario B and Scenario A for 2049).
+
+By 2080, saline marsh is more extensive in the Chenier Plain extending north of Highway 82 into Mermentau in [Scenario A](https://mpdp.coastal.la.gov/#calendar_year=2079&grid=veg_grid_cell_v002&map=7.81/29.76/-91.21&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=ffibs_score) and as far as Grand Lake in [Scenario B](https://mpdp.coastal.la.gov/#calendar_year=2079&grid=veg_grid_cell_v002&hover=species-stacked-bar&map=7.60/29.71/-90.86&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=ffibs_score). More extensive land loss in Scenario B means the wetlands are more fragmented. Marsh Island is saline marsh in both scenarios, and although fresh and intermediate habitat types extend to Atchafalaya Bay in Scenario A, the bay is rimmed with brackish marsh in Scenario B. Intermediate marsh is extensive in Scenario B from Fourleague Bay to north of Lake Salvador, but the intermediate marsh ‘band’ is narrower and further south in Scenario A, as more fresh marsh is retained. In Scenario B, fresh marsh is restricted to areas landward of Highway 90 in Barataria, while in Scenario A it extends to Lake Salvador in several areas. In Pontchartrain the most notable differences between scenarios are the extensive areas of brackish marsh around Lake Maurepas in Scenario B (mostly intermediate marsh in Scenario A), and saline marshes extending inland almost to the Caernarvon Freshwater Diversion in Breton (brackish marsh in Scenario A).
+
+Five selected locations show [change in FFIBS score over time](https://mpdp.coastal.la.gov/#calendar_year=2079&geography=-92.75476%2C29.75824%2C-91.50954%2C29.52542%2C-90.68854%2C29.68702%2C-90.36709%2C29.8539%2C-90.64581%2C30.2049&grid=veg_grid_cell_v002&hover=species-stacked-bar&map=7.60/29.67/-91.45&model_group_id=706&scenario_id=35&scenario_id=34&show_projects=false&time_unit=annual&variable=ffibs_score) for Scenario A and B. FFIBS scores are higher for Scenario B than for Scenario A for much of the 50 years; however, the timing of the change differs by location. For example, at the red pin (south of Grand Lake), FFIBS score for Scenario B begins to increase in 2039, and while the curves are similar for 2059-2064, by 2080 they are widely separated with saline marsh scores in Scenario B and brackish marsh score in Scenario A. Most of the separation between scenarios in FFIBS scores at the other points occurs after 2068 when there is a rapid increase at the light blue pin (Atchafalaya), the purple pin (north of Lake Salvador), and the light green pin (Maurepas). Several of these sites show dramatic increases in [salinity](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2079&geography=-92.75476%2C29.75824%2C-91.50954%2C29.52542%2C-90.68854%2C29.68702%2C-90.36709%2C29.8539%2C-90.64581%2C30.2049&grid=hydro_compartment_v002&hover=species-stacked-bar&map=7.60/29.67/-91.45&model_group_id=706&scenario_id=35&scenario_id=34&show_projects=false&time_unit=annual&variable=sal) over time and between scenarios, while others show more interannual fluctuations, especially at the light blue pin (Atchafalaya). Changes in vegetation species distribution, and thus FFIBS score, are driven not only by salinity but also water level variability (related to [tidal range](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2079&geography=-92.75476%2C29.75824%2C-91.50954%2C29.52542%2C-90.68854%2C29.68702%2C-90.36709%2C29.8539%2C-90.64581%2C30.2049&grid=hydro_compartment_v002&hover=species-stacked-bar&map=7.60/29.67/-91.45&model_group_id=706&scenario_id=35&scenario_id=34&show_projects=false&time_unit=annual&variable=trg)), which shows less change over time and less difference between scenarios.
+
+</details>
+
+## Vegetation Community Type (VCT), Coming Soon {#vegetation-community-type-vct}
+
+:::note
+
+This metric is not available yet for MP29 but will be added in 2027. The map below is a placeholder showing 2023 Coastal Master Plan (MP23) results.
+
+:::
+
+Vegetation Community Type (VCT) describes modeled vegetation using 15 distinct communities, or mixtures of species, derived from analysis of CRMS data (Snedden et al., 2019). Like FFIBS categories, VCT is derived annually from ICM-LAVegMod species cover outputs.
+
+<MiniPortal
+  title="VCT (MP23 placeholder)"
+  timeRange={[2023, 2070]}
+  variable="vct"
+  grid="veg_grid_cell_v001"
+  time_unit="annual"
+  model_group_id={514}
+  scenario_id={[[7, "7 (Lower)"], [8, "8 (Higher)"]]}
+  geography="-93.61823,29.79669,-91.00036,29.21602,-89.74236,29.61531"
+  map="7.11/29.65/-92.03"
+/>
+
+Maps show the spatial distribution of vegetation communities for a given year. A change in VCT from year to year indicates that modeled species composition has shifted enough to alter the assigned community. VCT output should be considered with FFIBS and related environmental outputs to better understand community transitions.
+
+<details>
+<summary>Dig Deeper</summary>
+
+Coming soon.
+
+</details>
+
+<details>
+<summary>Primary Data Sources for Vegetation Modeling</summary>
+
+- Sentinel-2 imagery and derived vegetation products
+- CRMS vegetation observations
+- Coastwide vegetation surveys
+- ICM-Hydro outputs for salinity and water level
+- ICM-Morph outputs
+- Annual species-cover outputs from ICM-LAVegMod
+- FFIBS species score tables
+- VCTs defined by Snedden et al., 2019
+
+</details>

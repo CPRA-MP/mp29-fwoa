@@ -22,11 +22,22 @@ const planRedirects = Object.fromEntries(
     .map((slug) => [`/plan/${slug}/`, `${base}/${slug}/`]),
 );
 
+// Results pages that were renamed or removed (December 2026 content update).
+const movedPages = Object.fromEntries(
+  [
+    ["results/vegetation-habitat", "results/vegetation"],
+    ["results/regional-outputs", "results"],
+  ].flatMap(([from, to]) => [
+    [`/${from}/`, `${base}/${to}/`],
+    [`/plan/${from}/`, `${base}/${to}/`],
+  ]),
+);
+
 export default defineConfig({
   site: "https://cpra-mp.github.io",
   base,
   trailingSlash: "always",
-  redirects: planRedirects,
+  redirects: { ...planRedirects, ...movedPages },
   markdown: {
     processor: satteri({
       // `## Heading {#id}` custom heading IDs (Docusaurus used `{/* #id */}`).

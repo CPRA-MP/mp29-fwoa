@@ -1,0 +1,46 @@
+---
+title: "Hydrology"
+description: Model results for hydrology, including salinity and water level
+sidebar:
+  order: 1
+---
+
+import MiniPortal from '@/components/MiniPortal.astro';
+
+export const mp29Scenarios = [[34, "A (50th)"], [35, "B (95th)"]];
+
+Hydrologic modeling is fundamental to projecting changes to future coastal landscapes because outputs like water level and salinity are important inputs to many modeled processes. Hydrology outputs come from calculations for ICM-Hydro compartments that vary by size. FWOA results for salinity are shown and discussed here as an example output from ICM-Hydro.
+
+## Salinity
+
+<MiniPortal
+  title="Salinity"
+  variable="sal"
+  grid="hydro_compartment_v002"
+  aggregate_type="mean"
+  time_unit="annual"
+  model_group_id={706}
+  scenario_id={mp29Scenarios}
+  calendar_year={2079}
+  geography="-93.47235,29.90332,-92.61385,29.70485,-91.5235,29.55233"
+  map="7.81/29.77/-91.55"
+/>
+
+<details>
+<summary>Dig Deeper</summary>
+
+The distribution of mean annual salinity across the coast in [2029](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2029&grid=hydro_compartment_v002&map=7.81/29.77/-91.55&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=sal) under Scenario A shows landward to seaward increases for most coastal basins except in areas where major navigation channels allow salinity to penetrate further inland (e.g., the Calcasieu Ship Channel). There is very little difference for Scenario B at 2029 ([this map](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2029&grid=hydro_compartment_v002&map=7.81/29.77/-91.55&mode=diff%3Ascenario_id%3Adesc&model_group_id=706&scenario_id=34&scenario_id=35&show_projects=false&time_unit=annual&variable=sal) shows the difference between Scenario B and Scenario A) with minor increases in salinity near the Gulf in many areas. Overall salinity patterns are similar in [2049](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2049&grid=hydro_compartment_v002&map=7.81/29.77/-91.55&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=sal) but [Scenario A](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2029&calendar_year=2049&grid=hydro_compartment_v002&map=7.81/29.77/-91.55&mode=diff%3Acalendar_year%3Adesc&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=sal) shows the most increase in the central part of the coast, while [Scenario B](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2029&calendar_year=2049&grid=hydro_compartment_v002&map=7.81/29.77/-91.55&mode=diff%3Acalendar_year%3Adesc&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=sal) shows more widespread differences. Low Atchafalaya River flow in 2049 allows a greater salinity increase in the central area (see maps for [2048](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2030&calendar_year=2048&grid=hydro_compartment_v002&map=7.81/29.81/-91.17&mode=diff%3Acalendar_year%3Adesc&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=sal&visualization=species-stacked-bar) and [2050](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2030&calendar_year=2050&grid=hydro_compartment_v002&map=7.81/29.81/-91.17&mode=diff%3Acalendar_year%3Adesc&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=sal&visualization=species-stacked-bar) for Scenario A). By 2080 mean annual salinities greater than 10 ppt extend further inland for [Scenario A](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2079&grid=hydro_compartment_v002&map=7.81/29.77/-91.55&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=sal), with increases of almost 10 ppt greater in [Scenario B](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2079&grid=hydro_compartment_v002&map=7.81/29.77/-91.55&mode=diff%3Ascenario_id%3Adesc&model_group_id=706&scenario_id=34&scenario_id=35&show_projects=false&time_unit=annual&variable=sal) for many areas (e.g., eastern Chenier Plain and central Barataria).
+
+While mean annual salinity is used in modeling vegetation change and thresholds for land-water transitions, it can mask fluctuations that occur seasonally and during storms. These are more apparent in the daily salinity shown [here](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_day=2079-12-31&geography=-93.47235%2C29.90332%2C-92.61385%2C29.70485%2C-91.5235%2C29.55233&grid=hydro_compartment_v002&map=7.81/29.81/-91.17&model_group_id=706&scenario_id=34&show_projects=false&time_unit=daily&variable=sal) for Scenario A for three selected locations. For this scenario only the red pin location shows a slight trend in salinity over time. The yellow pin (close to Atchafalaya Bay) shows substantial changes in salinity during the year from fresh to 5-6 ppt in the fall some years. The red pin (west of the Calcasieu Ship Channel) also shows a fairly regular pattern of seasonal changes, presumably due to river inflow, but also shows dramatic spikes in daily salinity when tropical cyclone conditions are imposed at the ICM boundary (e.g., 2045 and 2076). Of these three locations, salinity is generally highest at the blue pin (Mermentau Basin). For [Scenario B](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_day=2079-12-31&geography=-93.47235%2C29.90332%2C-92.61385%2C29.70485%2C-91.5235%2C29.55233&grid=hydro_compartment_v002&map=7.81/29.81/-91.17&model_group_id=706&scenario_id=35&show_projects=false&time_unit=daily&variable=sal), salinity at all three pin locations shows an increase over time. Near the yellow pin (Atchafalaya), salinity is still very low earlier in the year, but the fall highs reach much higher salinity, and there is an increase in the lowest annual salinity at the blue and red pins. These seasonal changes are muted in the [annual average data](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2079&geography=-93.47235%2C29.90332%2C-92.61385%2C29.70485%2C-91.5235%2C29.55233&grid=hydro_compartment_v002&map=7.81/29.81/-91.17&model_group_id=706&scenario_id=35&scenario_id=34&show_projects=false&time_unit=annual&variable=sal), which shows a slight increase for Scenario B over Scenario A for the yellow pin (Atchafalaya), a greater separation in the last decade for the light blue pin (Mermentau) in the later years, and a gradual increase in salinity for Scenario B compared to Scenario A throughout at the red pin (west of Calcasieu).
+
+Changes in stage reflect changing dynamics within the estuaries as land is lost and tidal dynamics adjust, as well as changes in sea level. [Three locations](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2079&geography=-90.80655%2C29.25797%2C-90.19244%2C29.73793%2C-90.70002%2C30.21831&grid=hydro_compartment_v002&map=7.81/29.81/-91.17&model_group_id=706&scenario_id=35&scenario_id=34&show_projects=false&time_unit=annual&variable=stg) exemplify consistent annual mean stage increases over time. The red pin (lower Terrebonne) is close to the Gulf, and the almost linear increase in stage, which is greater in Scenario B compared to Scenario A, seems to be mostly associated with sea level rise, as does the light blue pin (Lake Salvador). However, the yellow pin (Maurepas) shows a more rapid rise in earlier decades in both scenarios, possibly as seaward landscape change begins to influence tidal exchange. Daily data for [Scenario B](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_day=2079-12-31&geography=-90.80655%2C29.25797%2C-90.19244%2C29.73793%2C-90.70002%2C30.21831&grid=hydro_compartment_v002&map=7.81/29.81/-91.17&model_group_id=706&scenario_id=35&show_projects=false&time_unit=daily&variable=stg) shows a gradual loss of lower winter stages over time at the yellow pin.
+
+</details>
+
+<details>
+<summary>Primary Data Sources for Hydrology Modeling</summary>
+
+- Observations from USGS and CRMS gages for calibration and validation
+- Boundary conditions for the Gulf, rivers and tributaries, precipitation, etc.
+
+</details>

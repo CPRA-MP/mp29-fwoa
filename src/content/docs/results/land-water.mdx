@@ -2,21 +2,21 @@
 title: "Land and Water"
 description: Model results for land and water
 sidebar:
-  order: 2
+  order: 3
 ---
 
 import MiniPortal from '@/components/MiniPortal.astro';
 
 export const mp29Scenarios = [[34, "A (50th)"], [35, "B (95th)"]];
 
-The results below describe how the distribution and physical characteristics of land and water may change over time under MP29 Scenarios A and B. Land Type (plus water depth) shows the spatial distribution of land types and water classes for a given year. Land Change shows historic changes prior to 2029 and where the model predicts land will persist, be gained, or be lost from 2029 through 2079.
+The results below describe how the distribution and physical characteristics of land and water may change over time under MP29 Scenarios A and B. Land Type + Water Depth shows the spatial distribution of land types and water classes for a given year. Land Change shows changes prior to 2029 (i.e., initial conditions) and where the model predicts land will persist, be gained, or be lost from initial conditions from 2029 through 2079.
 
-## Land Type (Plus) {#land-type-plus}
+## Land Type + Water Depth {#land-type-water-depth}
 
-Land Type (Plus) shows annual classifications of vegetated land, bare (unvegetated) ground, flotant marsh, upland/developed areas (not modeled), and open water. MP29 adds a shallow vs. deep classification for open water. At a given location, these classifications can change from year to year based on modeled dynamics involving hydrology, sediment deposition, vegetation, habitat type, accretion elevation, salinity, and inundation.
+Land Type + Water Depth shows annual classifications of vegetated land, bareground (unvegetated), flotant marsh, upland/developed areas (not modeled), and open water for the ICM-Morph grid (30 m scale). MP29 adds a shallow vs. deep classification for open water. At a given location, these classifications can change from year to year based on modeled dynamics involving hydrology, sediment deposition, vegetation, habitat type, accretion, elevation, salinity, and inundation.
 
 <MiniPortal
-  title="Land Type Plus"
+  title="Land Type + Water Depth"
   analysis="lnd_type_plus"
   variable="lnd_type"
   grid="morph_pixel_v002"
@@ -28,17 +28,32 @@ Land Type (Plus) shows annual classifications of vegetated land, bare (unvegetat
   map="7.56/29.57/-91.11"
 />
 
-Maps of Land Type (Plus) show the spatial distribution of land types and water classes, while time series summarize transitions among land types and water depth classes at a specific location. For example, an area could transition from vegetated wetland to bare ground and then to open water, or it could remain open water while becoming shallower or deeper.
+Maps of Land Type + Water Depth show the spatial distribution of land types and water classes, while time series summarize transitions among land types and water depth classes at a specific location. For example, an area could transition from vegetated wetland to bareground and then to open water, or it could remain open water while becoming shallower or deeper.
 
 :::caution
 
-PLACEHOLDER
+Data to inform baseline existing conditions for elevations of water bottoms are highly variable, which adds uncertainty to future projections of water depth.
 
 :::
 
+<details>
+<summary>Dig Deeper</summary>
+
+In [2029](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&map=7.71/29.20/-90.92&model_group_id=706&scenario_id=34&show_projects=false&visualization=species-stacked-bar) the overall configuration of the coast is similar to what we know today. There are deeper coastal bays and extensive areas of relatively intact wetland as well as areas that are highly fragmented (e.g., upper Breton). Flotant marsh is widespread in upper Barataria and Penchant. However, the map shows that much of the open water within areas with wetlands is shallow at &lt;1 m deep (e.g., south of Leeville, interior Marsh Island and south of Grand Lake). In addition, there are shallow intertidal areas at &lt;0.46 m deep and shallow subtidal areas at 0.46-1 m deep adjacent to the Atchafalaya and Wax Lake deltas and seaward of Marsh Island. Changes over time at locations across the coast illustrate the type and timing of land type and water depth transitions.
+
+Under Scenario A, [this area](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-93.55165%2C29.92015&map=9.77/29.92/-93.35&model_group_id=706&scenario_id=34&show_projects=false) of existing open water in Sabine is designated as shallow intertidal in 2029 and remains so until 2057 when it transitions to shallow subtidal. Even by 2080 it does not change to deep water. At this pin [inundation depth](https://mpdp.coastal.la.gov/#calendar_year=2029&geography=-93.55165%2C29.92015&grid=morph_pixel_v002&map=9.77/29.92/-93.35&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=inun) increases over time but only reaches 0.65 m by 2080. However, under [Scenario B](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-93.55165%2C29.92015&map=9.77/29.89/-93.10&model_group_id=706&scenario_id=35&show_projects=false), it transitions to deep water in 2076.
+
+An area east of Freshwater Bayou shows a transition from shallow subtidal to deep water in 2053 under [Scenario A](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-92.25903%2C29.6125&map=9.26/29.68/-92.04&model_group_id=706&scenario_id=34&show_projects=false), but the same transition occurs 12 years earlier in 2041 in [Scenario B](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-92.25903%2C29.6125&map=9.26/29.68/-92.04&model_group_id=706&scenario_id=35&show_projects=false), illustrating the effects of the higher sea level rise rate in Scenario B. An area of land in 2030 just to the south, stays land through all 50 years under [Scenario A](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-92.26097%2C29.59696&map=11.03/29.58/-92.23&model_group_id=706&scenario_id=34&show_projects=false). However, for [Scenario B](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-92.26097%2C29.59696&map=11.03/29.58/-92.23&model_group_id=706&scenario_id=35&show_projects=false), it transitions from land to shallow intertidal in 2062, and then to shallow subtidal in 2077.
+
+In areas of high sediment deposition, transitions in water depth can lead to shallower conditions over time and eventually to land gain. For [Scenario A](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-91.3592%2C29.42653&map=11.03/29.44/-91.34&model_group_id=706&scenario_id=34&show_projects=false), this location close to the Atchafalaya Delta begins as shallow subtidal and transitions to shallow intertidal in 2039. Eventually it changes to bareground in 2057 and then to vegetated land in 2058. Plots of [topobathymetric elevation](https://mpdp.coastal.la.gov/#calendar_year=2029&geography=-91.3592%2C29.42653&grid=morph_pixel_v002&map=11.03/29.44/-91.34&model_group_id=706&scenario_id=34&scenario_id=35&show_projects=false&time_unit=annual&variable=elev) show that for Scenario A elevation increases rapidly through 2056 while the area is open water, and elevation continues to increase but less rapidly as organic accretion and marsh mineral sediment deposition take over. The pattern of elevation change differs in Scenario B. Although elevation is higher in Scenario B compared to Scenario A in the plot, sea level rise is greater in Scenario B, and [inundation depth](https://mpdp.coastal.la.gov/#calendar_year=2029&geography=-91.3592%2C29.42653&grid=morph_pixel_v002&map=11.03/29.44/-91.34&model_group_id=706&scenario_id=34&scenario_id=35&show_projects=false&time_unit=annual&variable=inun) remains too high by 2080 for vegetation to establish. The [pin location](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-91.3592%2C29.42653&map=11.03/29.44/-91.34&model_group_id=706&scenario_id=35&show_projects=false) changes from shallow subtidal to shallow intertidal in 2056, but then reverses to shallow subtidal in 2077, indicating that sediment deposition in open water is not keeping pace with sea level rise.
+
+Flotant loss is not extensive in Scenario A. This [location](https://mpdp.coastal.la.gov/#analysis=lnd_type_plus&calendar_year=2029&geography=-90.35053%2C29.78451&map=9.26/29.70/-90.40&model_group_id=706&scenario_id=35&show_projects=false) exemplifies changes that occur when flotant converts to open water in Scenario B. Flotant changes to shallow subtidal in 2067 and then the next year the location changes to deep water. This reflects the way the ICM represents flotant loss. In 2067 [mean annual salinity](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2029&geography=-90.35053%2C29.78451&grid=hydro_compartment_v002&map=9.26/29.70/-90.40&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=sal) reaches 2 ppt which results in mortality of the floating marsh species in the area at the time (*Eleocharis baldwinii*). When the flotant is lost, if it is ‘thin mat’ as is the case here, the ICM assumes that there is a transition to deep water, and this occurs in 2068.
+
+</details>
+
 ## Land Change
 
-Land Change describes modeled outcomes related to the amount and distribution of land (and water) over time compared to initial conditions (i.e., modeled conditions representing the year 2029). It is calculated from annual ICM outputs for landscape condition, elevation, hydrology, vegetation, and land and water classification. To determine change, results for a given future year are compared with initial conditions to estimate land gain, land loss, and net change. For FWOA, the output is a two-digit code for each location, with the first digit representing classification for initial conditions and the second digit representing classification for a future year of interest. Results from these outputs, summarized into land loss or land gain, can be explored by year, scenario, basin, region, or other geographic area.
+Land Change describes modeled outcomes related to the amount and distribution of land (and water) over time compared to initial conditions. It is calculated from annual ICM outputs for landscape condition, elevation, hydrology, vegetation, and land and water classification. To determine change, results for a given future year are compared with initial conditions to estimate land gain, land loss, and net change. Results from these outputs, summarized into land loss or land gain, can be explored by year, scenario, basin, region, or other geographic area.
 
 <MiniPortal
   title="Land Change"
@@ -53,9 +68,19 @@ Land Change describes modeled outcomes related to the amount and distribution of
   map="7.56/29.57/-91.11"
 />
 
-Maps show where land persists and where it is gained or lost, while time series summarize the direction, amount, and rate of change. Areas with similar net changes in land area may have different spatial patterns, such as concentrated land loss in one area and dispersed fragmentation in another. Land Type does not capture every type of landscape change. An area can remain land while shifting among vegetated habitat types, for example from forested wetlands to marsh or bare ground. The [Vegetation](./vegetation-habitat.md#vegetation) outputs below capture these changes.
+Maps show where land persists and where it is gained or lost, while time series summarize the direction, amount, and rate of change. Areas with similar net changes in land area may have different spatial patterns, such as concentrated land loss in one area and dispersed fragmentation in another. This metric does not capture every type of landscape change. An area can remain land while shifting among vegetated habitat types, for example from forested wetlands to marsh or bareground. The [Vegetation](./vegetation.md) outputs capture these changes.
 
-### Primary Data Sources
+<details>
+<summary>Dig Deeper</summary>
+
+Tracking change in overall land-water over time gives a broad view of the pace of change and its spatial distribution, as well as variation across scenarios. By [2039 under Scenario A](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2039&grid=morph_pixel_v002&map=7.81/29.40/-91.42&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=lnd_type) there is little evidence of land loss with scattered areas across most of the coast, and more in the outer parts of the Bird’s Foot Delta. Land gain occurs in the Atchafalaya and Wax Lake deltas. These first 10 years show greater change in [Scenario B](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2039&grid=morph_pixel_v002&map=7.81/29.40/-91.42&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=lnd_type) with more loss in the Chenier Plain and across Terrebonne from Point au Fer to Larose. However, even with greater sea-level rise, land is still being gained in the central deltas. By [2049](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2049&grid=morph_pixel_v002&map=8.00/29.51/-91.34&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=lnd_type) under Scenario A there is a gradual increase in land loss scattered across the coast with the Bird’s Foot Delta showing most loss. In Scenario B, however, at [2049](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2049&grid=morph_pixel_v002&map=8.00/29.51/-91.34&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=lnd_type), there are areas of almost complete land loss near White Lake and Grand Lake, on Point au Fer and eastern Terrebonne. The pattern and scale of loss is not reached under Scenario A until about 20 years later (see [2069](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2069&grid=morph_pixel_v002&map=8.27/29.56/-91.47&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=lnd_type&visualization=species-stacked-bar)). For Scenario A this pattern continues through [the end of the 50 years](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2079&grid=morph_pixel_v002&map=8.27/29.56/-91.47&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=lnd_type&visualization=species-stacked-bar), and large areas of the coast show little land loss, including central Sabine, Maurepas, the Biloxi marshes, upper Barataria and upper Penchant. These areas have relatively low subsidence which suggests that a combination of mineral sediment deposition and organic accretion may be able to maintain elevation, lessening loss due to inundation stress. They also remain mostly low [salinity](https://mpdp.coastal.la.gov/#aggregate_type=mean&calendar_year=2079&grid=hydro_compartment_v002&map=8.88/29.73/-89.98&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=sal) for all 50 years in Scenario A, which increases organic accretion and tolerance for inundation. Land gain continues in Scenario A in the central deltas with new islands emerging after 2059 and persisting to the [end of the simulation](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2079&grid=morph_pixel_v002&map=10.65/29.49/-91.30&model_group_id=706&scenario_id=34&show_projects=false&time_unit=annual&variable=lnd_type).
+
+These areas that remain stable in Scenario A begin to experience loss in Scenario B by [2059](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2059&grid=morph_pixel_v002&map=8.27/29.56/-91.47&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=lnd_type&visualization=species-stacked-bar). By [2069](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2069&grid=morph_pixel_v002&map=8.27/29.56/-91.47&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=lnd_type&visualization=species-stacked-bar) under Scenario B, few areas of land remain in the Chenier Plain and in Teche-Vermilion. Land gain occurs in the Wax Lake and Atchafalaya deltas and islands have emerged in Atchafalaya Bay. In Terrebonne south of Houma and Barataria south of Highway 90, loss is extensive. Breton and the Bird’s Foot Delta also see high land loss but the Biloxi marshes and Maurepas remain relatively stable. As the combined effects of subsidence and sea level rise increase stage, inundation stress increases and the ability of sediment deposition and organic accretion to maintain elevation in the tidal frame is limited under Scenario B. Many of the areas which are still land [after 50 years](https://mpdp.coastal.la.gov/#analysis=lnd_chng&calendar_year=2079&grid=morph_pixel_v002&map=8.27/29.56/-91.47&model_group_id=706&scenario_id=35&show_projects=false&time_unit=annual&variable=lnd_type&visualization=species-stacked-bar) have changes in vegetation and FFIBS score (see the [FFIBS](./vegetation.md#ffibs) section).
+
+</details>
+
+<details>
+<summary>Primary Data Sources for Land and Water Modeling</summary>
 
 - MP29 initial conditions land types and water depths
 - Digital elevation model, built from topography and bathymetry data
@@ -63,3 +88,5 @@ Maps show where land persists and where it is gained or lost, while time series 
 - ICM Louisiana Vegetation Model (ICM-LAVegMod) outputs
 - Subsidence surfaces derived from benchmark observations
 - Assumed rates for Organic Matter Accumulation and Shallow Surface Factor (SSF), derived from Coastwide Reference Monitoring System (CRMS) observations
+
+</details>

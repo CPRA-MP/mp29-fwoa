@@ -16,7 +16,7 @@ Analysis for Coastal Master Plan development primarily uses a suite of four mode
 
 Modeling outputs are used to inform Metrics, which are used to: assess future conditions, evaluate candidate project effects, and support decision-making and coastal planning efforts. For MP29, metrics are categorized as being either a primary or secondary metric. The primary metrics relate to the highest-level goals of the coastal master plan—reduction in land loss for restoration projects and reduction in damages from storm surge-based flooding for risk-reduction projects.
 
-The secondary metrics provide additional information and context related to project effects and tradeoffs. Examples of secondary metrics to be considered for MP29 include outputs related to [land and water](../results/land-water.md), including new outputs incorporating [confidence-weighting](../results/confidence-weighting.md) across future scenarios; hydrology; [vegetation](../results/vegetation-habitat.md#vegetation); and [habitat quality](../results/vegetation-habitat.md#habitat-quality).
+The secondary metrics provide additional information and context related to project effects and tradeoffs. Examples of secondary metrics to be considered for MP29 include outputs related to [land and water](../results/land-water.md), including new outputs incorporating [confidence-weighting](../results/confidence-weighting.md) across future scenarios; [hydrology](../results/hydrology.md); [vegetation](../results/vegetation.md); and [habitat quality](../results/habitat-quality.md).
 
 :::note
 
@@ -37,9 +37,9 @@ _Table 1. Overview of ICM subroutines with their primary functions and represent
 | ICM Subroutine | Primary Function | Representative Outputs |
 | --- | --- | --- |
 | ICM-Hydro | Simulates water movement, water level, salinity; produces hydrologic conditions that serve as inputs to other model subroutines. | Water level, salinity |
-| ICM-Morph | Simulates land-water transitions and elevation change via application of processes including sediment deposition, accretion, and subsidence. | Elevation, [land gain/loss](../results/land-water.md#land-change), [land type](../results/land-water.md#land-type-plus), land/water |
-| ICM-LAVegMod | Simulates mortality, establishment, dispersal, and changes in cover of vegetation in response to environmental conditions. | Species distributions, [Vegetation Community Type](../results/vegetation-habitat.md#vegetation-community-type-vct), [FFIBS](../results/vegetation-habitat.md#ffibs) |
-| Habitat Calculations | Translates landscape and vegetation outputs into habitat evaluation products. | [Habitat suitability results by species](../results/vegetation-habitat.md#icm-habitat-suitability-indices-icm-hsis), [wetland value assessments](../results/vegetation-habitat.md#icm-wetland-value-assessments-icm-wvas), and [habitat diversity indices](../results/vegetation-habitat.md#icm-habitat-diversity-index-icm-hdi). |
+| ICM-Morph | Simulates land-water transitions and elevation change via application of processes including sediment deposition, accretion, and subsidence. | Elevation, [land gain/loss](../results/land-water.md#land-change), [land type](../results/land-water.md#land-type-water-depth), land/water |
+| ICM-LAVegMod | Simulates mortality, establishment, dispersal, and changes in cover of vegetation in response to environmental conditions. | Species distributions, [Vegetation Community Type](../results/vegetation.md#vegetation-community-type-vct), [FFIBS](../results/vegetation.md#ffibs) |
+| Habitat Calculations | Translates landscape and vegetation outputs into habitat evaluation products. | [Habitat suitability results by species](../results/habitat-quality.md#icm-habitat-suitability-indices-icm-hsis), [wetland value assessments](../results/habitat-quality.md#icm-wetland-value-assessments-icm-wvas), and [habitat diversity indices](../results/habitat-quality.md#icm-habitat-diversity-index-icm-hdi). |
 
 ## Storm Surge-Based Flood Risk Models
 

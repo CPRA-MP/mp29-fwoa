@@ -14,6 +14,8 @@ This page presents results of MP29 Future Without Action (FWOA) simulations as i
 
 CPRA plans, implements, and manages restoration and risk reduction efforts across Louisiana’s coastal zone, and the Coastal Master Plan guides those efforts. To estimate what proposed projects could accomplish, a master plan needs a baseline that shows how the coast could change without them. For MP29, FWOA simulations represent coastal conditions from 2029 through 2079 _without_ restoration or risk reduction projects beyond those assumed to be completed before 2029. CPRA uses these simulations as the reference for evaluating project influence during project selection.
 
+<figure>
+
 ```mermaid
 ---
 config:
@@ -31,7 +33,15 @@ flowchart LR
   class CPE,PS result
 ```
 
-As MP29 development continues, CPRA will run Future With Action (FWA) simulations that use the same initial conditions, planning period, and future scenarios as FWOA. Each FWA simulation will include one or more MP29 Candidate Projects. CPRA will compare FWA results with FWOA results to estimate project effects (i.e., benefits and/or other impacts) and to select projects that advance long-term restoration and risk reduction goals.
+<figcaption>Figure 1. CPRA compares a modeled future without action to modeled futures that include MP29 Candidate Projects to quantify how Candidate Projects may affect future conditions. Those effects are then analyzed to help CPRA determine which Candidate Projects to include in the Coastal Master Plan.</figcaption>
+
+</figure>
+
+:::note
+
+As MP29 development continues, CPRA will run Future With Action (FWA) simulations that use the same initial conditions, planning period, and future scenarios as FWOA. Each FWA simulation will include MP29 Candidate Projects. CPRA will compare FWA results with FWOA results to estimate project effects (i.e., benefits and/or other impacts) and to select projects that advance long-term restoration and risk reduction goals.
+
+:::
 
 ## Interpreting FWOA Results {#interpreting-fwoa-results}
 
@@ -43,9 +53,9 @@ Considering results for multiple metrics from a scenario, year, and/or area toge
 
 ## Exploring FWOA Results {#exploring-fwoa-results}
 
-MP29 FWOA results are available first from the Integrated Compartment Model (ICM), which simulates how Louisiana’s coastal landscape may change in the future, to be followed by results from the master plan risk models (Advanced Circulation and Simulating Waves Nearshore [ADCIRC+SWAN] and the Coastal Louisiana Risk Assessment [CLARA] model).
+MP29 FWOA results are available from the Integrated Compartment Model (ICM), which simulates how Louisiana’s coastal landscape may change in the future, to be followed by results from the master plan risk models (Advanced Circulation and Simulating Waves Nearshore [ADCIRC+SWAN] and the Coastal Louisiana Risk Assessment [CLARA] model).
 
-FWOA modeling examines how the coast could change if no additional projects are implemented beyond those assumed to be completed before 2029. Because future environmental conditions cannot be predicted with certainty, CPRA evaluated a range of possible scenarios for FWOA. The predictive models are connected: they consider interactions across the coast and changes over time, so what happens in one part of the system can influence conditions elsewhere or affect results later in a simulation.
+FWOA modeling examines how the coast could change if no additional projects are implemented beyond those assumed to be completed before 2029. Because future environmental conditions cannot be predicted with certainty, CPRA evaluated a range of possible scenarios for FWOA. Results for example outputs from the ICM landscape modeling are provided and discussed below; additional FWOA ICM outputs are available to explore in the [Master Plan Data Portal](https://mpdp.coastal.la.gov/). Storm surge-based risk modeling results will be shared when available. Use the menu on the left to jump straight to topics of interest.
 
 ## Scenario-Specific FWOA Results {#scenario-specific-fwoa-results}
 
