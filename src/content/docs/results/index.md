@@ -16,7 +16,7 @@ CPRA plans, implements, and manages restoration and risk reduction efforts acros
 
 <figure>
 
-![Flowchart: Future Without Action and Future With Action results are compared to estimate Candidate Project Effects, which inform Project Selection.](./fwoa-fwa-flowchart.svg)
+![Flowchart: Future Without Action and Future With Action results together give Candidate Project Benefits, which lead through analysis and decision making to Project Selection.](./project-selection-process.svg)
 
 <figcaption>Figure 1. CPRA compares a modeled future without action to modeled futures that include MP29 Candidate Projects to quantify how Candidate Projects may affect future conditions. Those effects are then analyzed to help CPRA determine which Candidate Projects to include in the Coastal Master Plan.</figcaption>
 
