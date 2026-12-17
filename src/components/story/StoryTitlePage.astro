@@ -19,6 +19,8 @@ const { startFrame, endFrame } = Astro.props;
     "md:gap-x-10 lg:gap-x-20",
     "[&_h1]:m-0 [&_h1]:mb-4 [&_h1]:font-[Roboto] [&_h1]:font-bold [&_h1]:uppercase [&_h1]:leading-[1.1]",
     "[&_h1]:text-(--fwoa-hero-text) [&_h1]:text-5xl sm:[&_h1]:text-6xl lg:[&_h1]:text-7xl xl:[&_h1]:text-8xl",
+    // Links match the hero text; the card's --fwoa-text is unreadable on the light video frame in dark mode.
+    "[&_a]:!text-inherit",
     "[&_.subtitle]:block [&_.subtitle]:leading-tight",
     "[&_.subtitle]:text-xl sm:[&_.subtitle]:text-2xl lg:[&_.subtitle]:text-3xl",
     "[&_.right_p]:mb-3 [&_.right_p:last-child]:mb-0 [&_.right_p]:leading-snug",

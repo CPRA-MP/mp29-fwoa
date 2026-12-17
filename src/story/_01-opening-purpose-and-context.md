@@ -13,6 +13,6 @@ We can use historical maps and observations to understand how the coast has chan
 
 One set of modeled outputs, for a **Future Without Action (FWOA)**, illustrates how coastal Louisiana may change if no additional restoration or risk-reduction projects are built. This site presents 2029 Coastal Master Plan (MP29) FWOA results as a tool to support coastwide planning.
 
-**Continue scrolling to learn more.**
+**Continue scrolling to learn more, or [jump to the FWOA results](#a-future-without-action).**
 
 </div>
