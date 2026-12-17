@@ -47,6 +47,6 @@ MP29 Storm Surge-Based Flood Risk Models, ADCIRC + SWAN and CLARA, rely on ICM l
 
 :::note
 
-More information and detail on storm surge-based flood risk models will be added when outputs from those runs are available to share. In the meantime, see MP23 risk modeling documentation.
+More information and detail on storm surge-based flood risk models will be added when outputs from those runs are available to share. In the meantime, see [MP23 risk modeling documentation](https://coastal.la.gov/wp-content/uploads/2023/08/C11_2023RiskModel_Jan2023_v3.pdf).
 
 :::

@@ -46,7 +46,7 @@ For FWOA simulations, five sea level rise rates were modeled, all derived from d
 
 <figure>
 
-![Regional CMIP6 sea level projections from 1990 to 2080, showing the SSP2-4.5 5th to 95th percentile range, MP29 Future Scenario A (50th percentile) and Scenario B (95th percentile), NOAA observed data, and extrapolated trends with and without acceleration.](./mp29-sea-level-projections.png)
+![Regionally adjusted Gulf sea level relative to 2020, from 1925 to 2079, showing CMIP6 SSP2-4.5 projections at the 5th, 17th, 50th, 83rd, and 95th percentiles, observed Pensacola annual mean sea level and NOAA altimeter data, and trends extrapolated from 2025 with and without acceleration.](./mp29-sea-level-projections.png)
 
 <figcaption>Figure 4. Regional CMIP6 Sea Level Projections, 5th to 95th percentile range with rates applied for Future Scenario A (50th percentile) and Future Scenario B (95th percentile) highlighted and observed data with extrapolated trends provided.</figcaption>
 </figure>
