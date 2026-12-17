@@ -11,11 +11,14 @@ import { Content as FormationOfSouthLouisiana } from "@/story/_02-formation-of-s
 import { Content as VisualizingCoastalChange } from "@/story/_03-visualizing-coastal-change.md";
 import { Content as MappingHistoricalLandChange } from "@/story/_04-mapping-historical-land-change.md";
 import { Content as HistoricalLandChange } from "@/story/_05-historical-land-change.md";
-import { Content as PredictiveModeling } from "@/story/_06-predictive-modeling-and-future-scenarios.md";
+import { Content as PredictiveModeling } from "@/story/_06a-predictive-modeling-and-future-scenarios.md";
+import { Content as HurricaneForecastCones } from "@/story/_06b-hurricane-forecast-cones.md";
+import { Content as FutureScenarios } from "@/story/_06c-future-scenarios.md";
 import { Content as Y2029InitialConditions } from "@/story/_07-2029-initial-conditions.md";
 import { Content as LandChange } from "@/story/_08-land-change.md";
 import { Content as ConfidenceWeightedLandChange } from "@/story/_09-confidence-weighted-land-change.md";
 import { Content as AFutureWithoutAction } from "@/story/_10-a-future-without-action.md";
+import { Content as Y2030s } from "@/story/_11-2030s.md";
 import { Content as Y2040s } from "@/story/_12-2040s.md";
 import { Content as Y2050s } from "@/story/_13-2050s.md";
 import { Content as Y2060s } from "@/story/_14-2060s.md";
@@ -23,6 +26,13 @@ import { Content as Y2070s } from "@/story/_15-2070s.md";
 import { Content as SummaryOfFutureLandChange } from "@/story/_16-summary-of-future-land-change.md";
 import { Content as Closing } from "@/story/_17-closing.md";
 import { Content as CallToAction } from "@/story/_18-call-to-action.md";
+
+// Cards with a <figure>: from md up, the figure sits in a narrow column left of
+// the text (dense flow back-fills it into the paragraphs' row). StoryPage wraps
+// the markdown in a <div>, hence the `>div` step. The 0.34em top margin drops
+// the image from the paragraph's line box to its cap height (Carlito, leading-snug).
+const figureLeft =
+  "md:[&>div:first-child]:grid md:[&>div:first-child]:grid-flow-dense md:[&>div:first-child]:grid-cols-[10rem_1fr] md:[&>div:first-child]:gap-x-5 md:[&>div:first-child]:items-start md:[&>div>:not(h2,figure)]:col-start-2 md:[&>div>h2]:col-span-2 md:[&>div>figure]:col-start-1 md:[&>div>figure]:mb-0! md:[&>div>figure]:mt-[0.34em]! [&_figcaption]:text-sm [&_figcaption]:mt-1";
 
 const imgBase = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/`;
 
@@ -33,19 +43,19 @@ const legends = [
     src: "legend-historical-land-change.svg",
     alt: "Legend: land gain and land loss, each in a lighter shade for previous periods and a darker shade for the current period",
     width: 230,
-    frames: [[24, 38]],
+    frames: [[24, 35]],
   },
   {
     src: "legend-confidence-weighted-land-water.svg",
     alt: "Legend: land with high confidence in dark brown, land with less confidence in light brown, water with less confidence in pale teal, water with high confidence in white",
     width: 212,
-    frames: [[56, 63]],
+    frames: [[63, 70]],
   },
   {
     src: "legend-confidence-weighted-land-change.svg",
     alt: "Legend: land gain from light to dark green and land loss from light to dark blue, darker meaning higher confidence",
     width: 300,
-    frames: [[63, 69], [77, 105]],
+    frames: [[70, 76], [84, 119]],
   },
 ];
 ---
@@ -64,11 +74,11 @@ const legends = [
   {/* Two frames per page-height: each 7-frame section is 3.5 page-heights. */}
   <VideoStory
     id="overview"
-    src="https://files.mpdap.coastal.la.gov/static/video/intro-20261214.mp4"
+    src="https://files.mpdap.coastal.la.gov/static/video/intro-20261217.mp4"
     framesPerPageHeight={2}
   >
     {/* Frames follow the producers' 7-frame plan (scratch/fwoa_overview/Refined
-        Timing): a section starts every 7 frames from 0 to 119. */}
+        Timing): a section starts every 7 frames from 0 to 133. */}
     <StoryTitlePage startFrame={0} endFrame={7}>
       <OpeningPurposeAndContext />
     </StoryTitlePage>
@@ -85,7 +95,7 @@ const legends = [
     <StoryLabel startFrame={24} endFrame={28}>1932-1956</StoryLabel>
     <StoryLabel startFrame={28} endFrame={31}>1956-1985</StoryLabel>
     <StoryLabel startFrame={31} endFrame={34}>1985-2004</StoryLabel>
-    <StoryLabel startFrame={34} endFrame={38}>2004-2024</StoryLabel>
+    <StoryLabel startFrame={34} endFrame={35}>2004-2024</StoryLabel>
 
     <StoryPage startFrame={21} endFrame={28}>
       <MappingHistoricalLandChange />
@@ -95,33 +105,39 @@ const legends = [
       <HistoricalLandChange />
     </StoryPage>
 
-    {/* Blank */}
-    <StoryPage startFrame={35} endFrame={42} />
-
-    <StoryPage startFrame={42} endFrame={49}>
+    <StoryPage startFrame={35} endFrame={42} class={figureLeft}>
       <PredictiveModeling />
     </StoryPage>
 
+    <StoryPage startFrame={42} endFrame={49} class={figureLeft}>
+      <HurricaneForecastCones />
+    </StoryPage>
+
     <StoryPage startFrame={49} endFrame={56}>
-      <Y2029InitialConditions />
+      <FutureScenarios />
     </StoryPage>
 
     <StoryPage startFrame={56} endFrame={63}>
-      <LandChange />
+      <Y2029InitialConditions />
     </StoryPage>
 
     <StoryPage startFrame={63} endFrame={70}>
-      <ConfidenceWeightedLandChange />
+      <LandChange />
     </StoryPage>
 
     <StoryPage startFrame={70} endFrame={77}>
+      <ConfidenceWeightedLandChange />
+    </StoryPage>
+
+    <StoryPage startFrame={77} endFrame={84}>
       <AFutureWithoutAction />
     </StoryPage>
 
-    <StoryLabel startFrame={77} endFrame={84}>2040s</StoryLabel>
-    <StoryLabel startFrame={84} endFrame={91}>2050s</StoryLabel>
-    <StoryLabel startFrame={91} endFrame={98}>2060s</StoryLabel>
-    <StoryLabel startFrame={98} endFrame={105}>2070s</StoryLabel>
+    <StoryLabel startFrame={84} endFrame={91}>2030s</StoryLabel>
+    <StoryLabel startFrame={91} endFrame={98}>2040s</StoryLabel>
+    <StoryLabel startFrame={98} endFrame={105}>2050s</StoryLabel>
+    <StoryLabel startFrame={105} endFrame={112}>2060s</StoryLabel>
+    <StoryLabel startFrame={112} endFrame={119}>2070s</StoryLabel>
 
     {/* Light frosted card in both modes: the legend SVGs' text is dark. */}
     {
@@ -138,17 +154,17 @@ const legends = [
       )
     }
 
-    {/* _11-2030s.md is left out until the video has 2030s frames. */}
-    <StoryPage startFrame={77} endFrame={84}><Y2040s /></StoryPage>
-    <StoryPage startFrame={84} endFrame={91}><Y2050s /></StoryPage>
-    <StoryPage startFrame={91} endFrame={98}><Y2060s /></StoryPage>
-    <StoryPage startFrame={98} endFrame={105}><Y2070s /></StoryPage>
+    <StoryPage startFrame={84} endFrame={91}><Y2030s /></StoryPage>
+    <StoryPage startFrame={91} endFrame={98}><Y2040s /></StoryPage>
+    <StoryPage startFrame={98} endFrame={105}><Y2050s /></StoryPage>
+    <StoryPage startFrame={105} endFrame={112}><Y2060s /></StoryPage>
+    <StoryPage startFrame={112} endFrame={119}><Y2070s /></StoryPage>
 
-    <StoryPage startFrame={105} endFrame={112}>
+    <StoryPage startFrame={119} endFrame={126}>
       <SummaryOfFutureLandChange />
     </StoryPage>
 
-    <StoryPage startFrame={112} endFrame={119}>
+    <StoryPage startFrame={126} endFrame={133}>
       <Closing />
     </StoryPage>
 

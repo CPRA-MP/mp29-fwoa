@@ -30,7 +30,7 @@ const height =
     : `calc(${UNFRAMED_PAGE_HEIGHTS} * var(--page-height))`;
 
 // Left edge lines up with the navbar logo (--sl-nav-pad-x).
-const cardClass = `${first ? "" : "fwoa-surface"} relative w-[min(88dvw,32rem)] ml-(--sl-nav-pad-x) p-5 pe-10 md:p-7 md:pe-12 cursor-auto text-base [&_h2]:uppercase [&_h2]:font-bold [&_h2]:text-lg [&_h2]:leading-snug [&_h2]:text-(--fwoa-text) [&_h2]:mb-3 [&_a]:text-(--fwoa-text) [&_a]:underline [&_p]:leading-snug [&_p]:mb-3 [&_*:last-child]:mb-0 ${className}`;
+const cardClass = `${first ? "" : "fwoa-surface"} relative w-[min(88dvw,32rem)] ml-(--sl-nav-pad-x) p-5 pe-10 md:p-7 md:pe-12 cursor-auto text-base [&_h2]:uppercase [&_h2]:font-bold [&_h2]:text-lg [&_h2]:leading-snug [&_h2]:text-(--fwoa-text) [&_h2]:mb-3 [&_a]:text-(--fwoa-text) [&_a]:underline [&_p]:leading-snug [&_p]:mb-3 [&_*:last-child]:mb-0 [&_img]:max-w-full [&_img]:h-auto ${className}`;
 const stepClass =
   "group relative cursor-pointer border-0 bg-transparent px-1.5 text-sm leading-none text-(--fwoa-text)";
 // Revealed on hover/focus, to the left of the arrow.
