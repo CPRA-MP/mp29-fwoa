@@ -4,7 +4,7 @@ export const navLinks = [
   { label: "Overview", path: "#overview" },
   { label: "Model Results", path: "results/" },
   { label: "Modeling Approach", path: "modeling-approach/" },
-  { label: "Technical Details", path: "technical-details/" },
+  { label: "Taking Action", path: "taking-action/" },
 ];
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");

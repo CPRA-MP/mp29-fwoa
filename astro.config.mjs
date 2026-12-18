@@ -22,11 +22,12 @@ const planRedirects = Object.fromEntries(
     .map((slug) => [`/plan/${slug}/`, `${base}/${slug}/`]),
 );
 
-// Results pages that were renamed or removed (December 2026 content update).
+// Pages that were renamed or removed (December 2026 content update).
 const movedPages = Object.fromEntries(
   [
     ["results/vegetation-habitat", "results/vegetation"],
     ["results/regional-outputs", "results"],
+    ["technical-details", "taking-action"],
   ].flatMap(([from, to]) => [
     [`/${from}/`, `${base}/${to}/`],
     [`/plan/${from}/`, `${base}/${to}/`],
@@ -63,7 +64,7 @@ export default defineConfig({
       sidebar: [
         { label: "Model Results", items: [{ autogenerate: { directory: "results" } }] },
         { label: "Modeling Approach", items: [{ autogenerate: { directory: "modeling-approach" } }] },
-        { label: "Technical Details", items: [{ autogenerate: { directory: "technical-details" } }] },
+        { label: "Taking Action", items: [{ autogenerate: { directory: "taking-action" } }] },
       ],
       components: {
         Header: "./src/components/starlight/Header.astro",

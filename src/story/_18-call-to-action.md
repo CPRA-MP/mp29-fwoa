@@ -38,7 +38,7 @@ Explore interactive Future Without Action results and discover how the data supp
 
 - How FWOA matters for new project development
 
-<a href="#" class="browse-all">Browse Taking Action</a>
+<a href="taking-action/" class="browse-all">Browse Taking Action</a>
 </div>
 
 </div>
