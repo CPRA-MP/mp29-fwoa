@@ -284,10 +284,15 @@ function MiniPortalContent({
       return next;
     });
 
-  const styleParams = Array.from(checkedModelGroups).map((value) => [
-    "projects_model_group_id",
-    value,
-  ]);
+  // With nothing checked the server would fall back to the data's own model
+  // group, so turn projects off instead. This overrides mp-ui's
+  // `show_projects=true` because style params come after map options.
+  const styleParams = checkedModelGroups.size
+    ? Array.from(checkedModelGroups).map((value) => [
+        "projects_model_group_id",
+        value,
+      ])
+    : [["show_projects", false]];
 
   return (
     // mp-ui's ThemeProvider follows the site's color mode toggle through its
