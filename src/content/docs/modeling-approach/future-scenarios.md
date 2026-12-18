@@ -35,7 +35,7 @@ _Table 2. Input Assumptions for the MP29 Future Scenarios applied for FWOA._
 <tr><td>Evapotranspiration</td><td>Changes from historic temperature are used to estimate ET using the Hargreaves-Samani formulation</td></tr>
 <tr><td>Tributary Flows</td><td>Changes from historic precipitation and seasonal wetness used to develop representative riverine flow boundaries</td></tr>
 <tr><td>River Flow (Mississippi and Atchafalaya)</td><td>Slight increase over 50 years</td><td>US Army Corps of Engineers (ERDC) projections of continental-scale river flows (GFDL-ESM2G, CMIP5 RCP 4.5)</td></tr>
-<tr><td>Storm Intensity</td><td>5% increase over 50 years</td><td>Linear change over time to central pressure deficit probability, applied consistently across future scenarios.</td><td>Influences storm surge</td><td>Assumptions based on assessment from Knutson et al., 2020 and 2021</td></tr>
+<tr><td>Storm Intensity</td><td>5% increase over 50 years</td><td>Linear change over time to central pressure deficit probability, applied consistently across future scenarios.</td><td>Influences storm surge</td><td>Assumptions based on assessment from Knutson et al., <a href="#ref-knutson-2020">2020</a> and <a href="#ref-knutson-2021">2021</a></td></tr>
 <tr><td>Population (and structure inventory)</td><td>No change over 50 years</td><td>Spatially variable; applied consistently across future scenarios</td><td>Contributes to storm surge-based flood risk damages</td><td>Defined with data from existing conditions (e.g., U.S. Census Bureau, NSI 26 structure data)</td></tr>
 </tbody>
 </table>
@@ -73,3 +73,8 @@ Comparing [model outputs](../results/index.md#scenario-specific-fwoa-results) ac
 Technical documentation for master plan modeling tools is available from the 2023 Coastal Master Plan. Updated documentation for MP29 will be shared when available.
 
 :::
+
+## References
+
+- <span id="ref-knutson-2020"></span>Knutson, T., Camargo, S. J., Chan, J. C., Emanuel, K., Ho, C. H., Kossin, J., ... & Wu, L. (2020). Tropical Cyclones and Climate Change Assessment: Part II: Projected Response to Anthropogenic Warming. _Bulletin of the American Meteorological Society, 101_(3), E303–E322. <https://doi.org/10.1175/BAMS-D-18-0194.1>
+- <span id="ref-knutson-2021"></span>Knutson, T. R., Chung, M. V., Vecchi, G., Sun, J., Hsieh, T.-L., & Smith, A. J. P. (2021). ScienceBrief Review: Climate change is probably increasing the intensity of tropical cyclones. In C. Le Quéré, P. Liss, & P. Forster (Eds.), _Critical Issues in Climate Change Science_. <https://doi.org/10.5281/zenodo.4570334>
