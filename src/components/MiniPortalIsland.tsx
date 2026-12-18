@@ -26,10 +26,10 @@ import {
 import { Layers, Menu, SquareArrowOutUpRight, X } from "lucide-react";
 
 const defaultProjectModelGroups = [
-  [0, "Existing Conditions"],
-  [700, "Initial Conditions"],
-  [701, "All Candidate Projects"],
-  [702, "Projects in Engineering and Design"],
+  [1000, "Existing Conditions"],
+  [1001, "Initial Conditions"],
+  [1002, "Projects in Engineering and Design"],
+  [800, "All Candidate Projects"],
 ];
 
 const hasChoices = (name, dataProps, analysis) => {
