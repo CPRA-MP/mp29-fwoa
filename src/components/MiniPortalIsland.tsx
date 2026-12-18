@@ -23,7 +23,23 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Layers, Menu, SquareArrowOutUpRight, X } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  CircleHelp,
+  Layers,
+  Menu,
+  SquareArrowOutUpRight,
+  X,
+} from "lucide-react";
+
+const dataPortalReadmeUrl =
+  "https://docs.google.com/document/d/e/2PACX-1vTPehoHl1uOFs-dX0B6EGAb1sdyBKlqWPftjjr3cjgIdtrSDFDkQegPNtJEQALy_0deKwgaN3YhubKN/pub";
 
 const defaultProjectModelGroups = [
   [1000, "Existing Conditions"],
@@ -78,7 +94,11 @@ function MapOptionsPopover({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" title="Map options">
+        <Button
+          variant="outline"
+          size={showLabel ? "default" : "icon"}
+          title="Map options"
+        >
           <Layers />
           {showLabel && "Layers"}
         </Button>
@@ -99,6 +119,65 @@ function MapOptionsPopover({
   );
 }
 
+function HelpDialog({ showLabel = false }) {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button
+          variant="outline"
+          size={showLabel ? "default" : "icon"}
+          title="Help"
+        >
+          <CircleHelp />
+          {showLabel ? "Help" : <span className="sr-only">Help</span>}
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>Using this viewer</DialogTitle>
+        </DialogHeader>
+        <div className="flex flex-col gap-3 leading-relaxed">
+          <p className="m-0">
+            This embedded viewer is designed to let you explore FWOA projections
+            for a specific variable or metric. Click/drag to pan and scroll to
+            zoom. You can toggle between scenarios and modeled years in the bar
+            at the top of the viewer. The “stacked papers” button at the top
+            right lets you display/hide project layers. Time series data for the
+            pins marked in the map appears in the graph below the map. You can
+            remove a pin by clicking on it, and add more to the graph by
+            clicking on the map where you want to see data. The Dig Deeper
+            technical discussion below the viewer is only associated with the
+            default pins that show up when you first arrive at the page, not
+            newly-added pins.
+          </p>
+          <p className="m-0">
+            The top right button in the embedded viewer and the links in the Dig
+            Deeper section below the viewer will take you directly to the Master
+            Plan Data Portal. The links to the Master Plan Data Portal are
+            provided for practitioners and researchers who want more technically
+            detailed model results than the more accessible content on the MP29
+            Future Without Action website provides. Its contents are{" "}
+            <strong>
+              not packaged for easy understanding by the general public.
+            </strong>{" "}
+            Those who do explore the Master Plan Data Portal should note that
+            there is a{" "}
+            <a
+              href={dataPortalReadmeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-(--sl-color-text-accent) underline"
+            >
+              readme with helpful guidance
+            </a>
+            .
+          </p>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function MiniPortalToolbar({
   title,
   projectModelGroups,
@@ -115,7 +194,7 @@ function MiniPortalToolbar({
     const el = timeSelectRef.current;
     if (!el) return;
     const observer = new ResizeObserver(([entry]) => {
-      setNarrow(entry.contentRect.width < 300);
+      setNarrow(entry.contentRect.width < 270);
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -192,6 +271,7 @@ function MiniPortalToolbar({
   const portalLink = (
     <Button
       asChild
+      size="icon"
       title={`Open ${title} in the Master Plan Data Portal`}
       variant="outline"
     >
@@ -213,8 +293,11 @@ function MiniPortalToolbar({
         <div ref={timeSelectRef} className="flex-1 min-w-0 flex items-center">
           <TimeSelect showSelectionMode={false} range={timeRange} />
         </div>
-        {mapOptions}
-        {portalLink}
+        <div className="flex shrink-0 gap-1">
+          {mapOptions}
+          <HelpDialog />
+          {portalLink}
+        </div>
       </div>
       {/* Narrow bar — overlays the wide toolbar when narrow */}
       {narrow && (
@@ -247,6 +330,7 @@ function MiniPortalToolbar({
           {dimensionSelectsMobile}
           <TimeSelect showSelectionMode={false} range={timeRange} />
           {mapOptionsMobile}
+          <HelpDialog showLabel />
           <Button
             asChild
             className="no-underline"
