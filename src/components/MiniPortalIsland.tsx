@@ -140,23 +140,23 @@ function HelpDialog({ showLabel = false }) {
           <p className="m-0">
             This embedded viewer is designed to let you explore FWOA projections
             for a specific variable or metric. Click/drag to pan and scroll to
-            zoom. You can toggle between scenarios and modeled years in the bar
-            at the top of the viewer. The “stacked papers” button at the top
-            right lets you display/hide project layers. Time series data for the
-            pins marked in the map appears in the graph below the map. You can
-            remove a pin by clicking on it, and add more to the graph by
-            clicking on the map where you want to see data. The Dig Deeper
-            technical discussion below the viewer is only associated with the
-            default pins that show up when you first arrive at the page, not
-            newly-added pins.
+            zoom. You can toggle between Future Scenarios A and B and modeled
+            years in the bar at the top of the viewer. The “stacked papers”
+            button at the top right lets you display/hide project layers. Time
+            series data for the pins marked in the map appears in the graph
+            below. You can remove a pin by clicking on it and add more by
+            clicking on the map where you want to see data. Note that the Dig
+            Deeper technical discussion below the viewer is only associated with
+            the default pins that show up when you first arrive at the page, not
+            any new pins you might add.
           </p>
           <p className="m-0">
             The top right button in the embedded viewer and the links in the Dig
-            Deeper section below the viewer will take you directly to the Master
-            Plan Data Portal. The links to the Master Plan Data Portal are
-            provided for practitioners and researchers who want more technically
-            detailed model results than the more accessible content on the MP29
-            Future Without Action website provides. Its contents are{" "}
+            Deeper section below the viewer will take you to the Master Plan
+            Data Portal. The links to the Master Plan Data Portal are provided
+            for practitioners and researchers who want more technically detailed
+            model results than the more accessible content on the MP29 Future
+            Without Action website provides. Its contents are{" "}
             <strong>
               not packaged for easy understanding by the general public.
             </strong>{" "}
