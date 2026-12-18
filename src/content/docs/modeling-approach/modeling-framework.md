@@ -7,7 +7,7 @@ sidebar:
 
 The coastal master plan modeling process begins with establishment of existing conditions (using data collected through 2024), and initial conditions (representing 2029) that are the starting point for 50-year simulations of Future Without Action (FWOA) and Future With Action (FWA). Future simulations are conducted first with the ICM (Figure 3) and then with Storm Surge-Based Flood Risk Models, which incorporate landscape changes predicted by the ICM. Multiple [future scenarios](./future-scenarios.md) produce a range of outcomes for future simulations. Candidate Project evaluation involves comparison of FWA to FWOA results from the ICM for restoration projects and Storm Surge-Based Flood Risk Models for risk reduction projects.
 
-<figure>
+<figure class="zoomable">
 
 ![MP29 Modeling Framework: constructed projects (completed as of end of 2024) and current landscape data (topobathy DEM, land/water, vegetation/land use-land cover) establish Existing Conditions (2024). A model spin-up, which adds initial conditions projects likely to be built by 2029, calibrates the model and determines Initial Conditions (2029). Projected future conditions (sea level rise, vertical land movement, precipitation, temperature, evapotranspiration, Mississippi River hydrograph, tributary flows, tropical cyclone intensity), derived from best available data, drive the simulations. Future simulations from 2030 to 2080 run without projects (FWOA) and with Candidate Projects that passed screening (FWA). For each year, the range of results across multiple future scenarios gives the possible futures, and project effects are the difference between FWOA and FWA.](./mp29-modeling-framework.svg)
 
