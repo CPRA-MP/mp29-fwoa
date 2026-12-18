@@ -43,6 +43,8 @@ Explore interactive Future Without Action results and discover how the data supp
 
 </div>
 
+<!-- Dive Deeper is hidden until the resources page is ready; remove these comment markers to restore it.
+
 <div class="dive-deeper">
 
 ## Dive Deeper
@@ -52,6 +54,8 @@ Dive deeper into the information behind this website through technical reports, 
 <a href="#" class="cta-button">Visit our resources page</a>
 
 </div>
+
+-->
 
 </div>
 
