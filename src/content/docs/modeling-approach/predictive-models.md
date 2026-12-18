@@ -5,14 +5,14 @@ sidebar:
   order: 2
 ---
 
+Analysis for Coastal Master Plan development primarily uses a suite of four models (Figure 2). The Integrated Compartment Model (ICM) applies environmental inputs and scenario assumptions to simulate annual changes in hydrology, salinity, elevation, land and water distribution, vegetation, habitat, and related ecological conditions to predict landscape changes. Landscape outputs from the ICM serve as inputs to the Storm Surge-Based Flood Risk Models, including Advanced Circulation (ADCIRC) and Simulating Waves Nearshore (SWAN), which together predict storm surge and waves, and Coastal Louisiana Risk Assessment (CLARA), which uses those predictions along with information on coastal communities to predict damages from storms and assess flood risk.
+
 <figure>
 
 ![MP29 Predictive Models: the Integrated Compartment Model (ICM) is the landscape model. Its outputs feed the Storm Surge and Wave Models (ADCIRC + SWAN) and the Coastal Louisiana Risk Assessment Model (CLARA), which together make up the Storm Surge-Based Flood Risk Models. ADCIRC + SWAN outputs feed CLARA.](./mp29-predictive-models.svg)
 
 <figcaption>Figure 2. MP29 Predictive Models</figcaption>
 </figure>
-
-Analysis for Coastal Master Plan development primarily uses a suite of four models (Figure 2). The Integrated Compartment Model (ICM) applies environmental inputs and scenario assumptions to simulate annual changes in hydrology, salinity, elevation, land and water distribution, vegetation, habitat, and related ecological conditions to predict landscape changes. Landscape outputs from the ICM serve as inputs to the Storm Surge-Based Flood Risk Models, including Advanced Circulation (ADCIRC) and Simulating Waves Nearshore (SWAN), which together predict storm surge and waves, and Coastal Louisiana Risk Assessment (CLARA), which uses those predictions along with information on coastal communities to predict damages from storms and assess flood risk.
 
 Modeling outputs are used to inform Metrics, which are used to: assess future conditions, evaluate candidate project effects, and support decision-making and coastal planning efforts. For MP29, metrics are categorized as being either a primary or secondary metric. The primary metrics relate to the highest-level goals of the coastal master plan—reduction in land loss for restoration projects and reduction in damages from storm surge-based flooding for risk-reduction projects.
 

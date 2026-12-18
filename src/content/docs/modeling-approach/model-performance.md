@@ -13,6 +13,6 @@ All ICM subroutines have undergone performance assessment at various stages of t
 
 :::note
 
-Details regarding performance of the predictive modeling tools used to support MP29 will be shared when available.
+Details regarding performance of the predictive modeling tools used to support MP29 will be shared when the documentation is available.
 
 :::
